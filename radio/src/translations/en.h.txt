@@ -42,7 +42,7 @@
 
 // NON ZERO TERMINATED STRINGS
 #define LEN_OFFON                      "\003"
-#define TR_OFFON                       "OFF""ON\0"
+#define TR_OFFON                       "KI""BE\0"
 
 #define LEN_MMMINV                     "\003"
 #define TR_MMMINV                      "---""INV"
@@ -51,19 +51,19 @@
 #define TR_NCHANNELS                   "\0014CH\0016CH\0018CH10CH12CH14CH16CH"
 
 #define LEN_VBEEPMODE                  "\005"
-#define TR_VBEEPMODE                   "Quiet""Alarm""NoKey""All\0 "
+#define TR_VBEEPMODE                   "Csend""Riasz""GmbKi""All\0 "
 
 #define LEN_VBEEPLEN                   "\005"
 #define TR_VBEEPLEN                    "0====""=0===""==0==""===0=""====0"
 
 #define LEN_VRENAVIG                   "\003"
-#define TR_VRENAVIG                    "No REaREb"
+#define TR_VRENAVIG                    "Ki REaREb"
 
 #define LEN_VBLMODE                    TR("\004", "\010")
-#define TR_VBLMODE                     TR("OFF\0""Keys""Ctrl""Both""ON\0 ", "OFF\0    ""Keys\0   ""Controls""Both\0   ""ON\0     ")
+#define TR_VBLMODE                     TR("KI\0 ""Gomb""Kar\0""Mind""BE\0 ", "KI\0     ""Gombok\0 ""Karok\0  ""Mind\0   ""BE\0     ")
 
 #define LEN_TRNMODE                    "\003"
-#define TR_TRNMODE                     "OFF""+=\0"":=\0"
+#define TR_TRNMODE                     "KI""+=\0"":=\0"
 
 #define LEN_TRNCHN                     "\003"
 #define TR_TRNCHN                      "CH1CH2CH3CH4"
@@ -71,91 +71,91 @@
 #if defined(PCBI6X)
 #define LEN_AUX_SERIAL_MODES                 "\014"
 #if defined(CLI) || defined(DEBUG)
-#define TR_AUX_SERIAL_MODES                  "Debug\0      ""Telem Mirror""SBUS Trainer"
+#define TR_AUX_SERIAL_MODES                  "Debug\0      ""Telem. Tukor""SBUS Oktato "
 #else
-#define TR_AUX_SERIAL_MODES                  "OFF\0        ""Telem Mirror""SBUS Trainer"
+#define TR_AUX_SERIAL_MODES                  "KI\0         ""Telem. Tukor""SBUS Oktato "
 #endif
 #else
 #define LEN_AUX_SERIAL_MODES           "\015"
 #if defined(CLI) || defined(DEBUG)
-#define TR_AUX_SERIAL_MODES            "Debug\0       ""Telem Mirror\0""Telemetry In\0""SBUS Trainer\0""LUA\0         "
+#define TR_AUX_SERIAL_MODES            "Debug\0       ""Telem. Tukor\0""Telem Bejovo\0""SBUS Oktato\0 ""LUA\0         "
 #else
-#define TR_AUX_SERIAL_MODES            "OFF\0         ""Telem Mirror\0""Telemetry In\0""SBUS Trainer\0""LUA\0         "
+#define TR_AUX_SERIAL_MODES            "KI\0          ""Telem. Tukor\0""Telem Bejovo\0""SBUS Oktato\0 ""LUA\0"
 #endif
 #endif
 
 #define LEN_SWTYPES                    "\006"
-#define TR_SWTYPES                     "None\0 ""Toggle""2POS\0 ""3POS\0"
+#define TR_SWTYPES                     "Nincs\0""Pill\0 ""2ALL\0 ""3ALL\0"
 
 #define LEN_POTTYPES                    TR("\013", "\017")
-#define TR_POTTYPES                     TR("None\0      ""Pot w. det\0""Multipos\0  ""Pot\0       ",  "None\0          ""Pot with detent""Multipos Switch""Pot\0")
+#define TR_POTTYPES                     TR("Nincs\0     ""Kozep Pont\0""Tobb Allasu""Potmeter\0  ",  "Nincs\0         ""Kozeppontos Pot""Tobb Allasu\0   ""Potmeter\0      ")
 
 #define LEN_SLIDERTYPES                "\006"
-#define TR_SLIDERTYPES                 "None\0 ""Slider"
+#define TR_SLIDERTYPES                 "Nincs\0""Csuszka"
 
 #define LEN_DATETIME                   "\005"
-#define TR_DATETIME                    "DATE:""TIME:"
+#define TR_DATETIME                    "DATUM""IDO:"
 
 #define LEN_VLCD                       "\006"
 #define TR_VLCD                        "NormalOptrex"
 
 #define LEN_VPERSISTENT                "\014"
-#define TR_VPERSISTENT                 "OFF\0        ""Flight\0     ""Manual Reset"
+#define TR_VPERSISTENT                 "KI\0         ""Hajozas\0    ""Kezi Torles "
 
 #define LEN_COUNTRYCODES               TR("\002", "\007")
-#define TR_COUNTRYCODES                TR("US""JP""EU", "America""Japan\0 ""Europe\0")
+#define TR_COUNTRYCODES                TR("US""JP""EU", "Amerika""Japan\0 ""Europa\0")
 
 #define LEN_USBMODES                   TR("\006", "\010")
 #if !defined(USB_SERIAL)                    
-#define TR_USBMODES                    TR("Ask\0  ""Joyst\0""Storag", "Ask\0    ""Joystick""Storage\0")
+#define TR_USBMODES                    TR("Kerd\0  ""Szimu\0""Tarolo", "Kerd\0    ""Szimulat""Tarolo\0 ")
 #elif !defined(USB_MSD)
-#define TR_USBMODES                    TR("Ask\0  ""Joyst\0""Serial", "Ask\0    ""Joystick""Serial\0 ")
+#define TR_USBMODES                    TR("Kerd\0  ""Szimu\0""Soros\0", "Kerd\0    ""Joystick""Soros\0  ")
 #else
-#define TR_USBMODES                    TR("Ask\0  ""Joyst\0""Storag""Serial", "Ask\0    ""Joystick""Storage\0""Serial\0 ")
+#define TR_USBMODES                    TR("Kerd\0  ""Szimu\0""Tarolo""Soros\0", "Kerd\0   ""Joystick""Tarolo\0 ""Soros\0  ")
 #endif
 
 #define LEN_TARANIS_PROTOCOLS  "\004"
 #if defined(PCBI6X)
-  #define TR_TARANIS_PROTOCOLS   "OFF\0""PPM\0""CRSF"
+  #define TR_TARANIS_PROTOCOLS   "KI\0""PPM\0""CRSF"
 #else
-  #define TR_TARANIS_PROTOCOLS   "OFF\0""PPM\0""XJT\0""DSM2""CRSF""MULT""R9M\0""SBUS"
+  #define TR_TARANIS_PROTOCOLS   "KI\0""PPM\0""XJT\0""DSM2""CRSF""MULT""R9M\0""SBUS"
 #endif
 
 #define LEN_TELEMETRY_PROTOCOLS        "\017"
 #define TR_TELEMETRY_PROTOCOLS         "FrSky S.PORT\0  ""FrSky D\0       ""FrSky D (Kabel)""TBS Crossfire\0 ""Spektrum\0      ""AFHDS2A IBUS\0  ""Multi Telemetry"
 
 #define LEN_XJT_PROTOCOLS              "\004"
-#define TR_XJT_PROTOCOLS               "OFF\0""D16\0""D8\0 ""LR12"
+#define TR_XJT_PROTOCOLS               "KI\0""D16\0""D8\0 ""LR12"
 
 #define LEN_DSM_PROTOCOLS              "\004"
 #define TR_DSM_PROTOCOLS               "LP45""DSM2""DSMX"
 
 #define LEN_I6X_PROTOCOLS              "\004"
-#define TR_I6X_PROTOCOLS               "OFF\0""FS2A"
+#define TR_I6X_PROTOCOLS               "KI\0""FS2A"
 
 #define LEN_MULTI_PROTOCOLS            "\006"
 #define TR_MULTI_PROTOCOLS             "FlySky""Hubsan""FrSky\0""Hisky\0""V2x2\0 ""DSM\0 ""Devo\0 ""YD717\0""KN\0 ""SymaX\0""SLT\0 ""CX10\0 ""CG023\0""Bayang""ESky\0 ""MT99XX""MJXq\0 ""Shenqi""FY326\0""SFHSS\0""J6 PRO""FQ777\0""Assan\0""Hontai""OpnLrs""FS 2A\0""Q2x2\0 ""Walk.\0""Q303\0 ""GW008\0""DM002\0""Cabell""Esy150""H8 3D\0""Corona""CFlie\0""Hitec\0""WFly\0 ""Bugs\0 ""BugMin""Traxas""NC1701""E01X\0 ""V911S\0""GD00X\0"
 
-#define TR_MULTI_CUSTOM                "Custom"
+#define TR_MULTI_CUSTOM                "Egyedi"
 
 #define LEN_VTRIMINC                   TR("\006", "\013")
-#define TR_VTRIMINC                    TR("Expo\0 ""ExFine""Fine\0 ""Medium""Coarse", "Exponential""Extra Fine\0""Fine\0      ""Medium\0    ""Coarse\0    ")
+#define TR_VTRIMINC                    TR("Expo\0 ""ExtFin""Finom\0 ""Kozep\0 ""Durva\0", "Exponencial""Extr. Finom""Finom\0     ""Kozepes\0   ""Durva\0     ")
 
 #define LEN_VDISPLAYTRIMS              "\006"
-#define TR_VDISPLAYTRIMS               "No\0   ""Change""Yes\0"
+#define TR_VDISPLAYTRIMS               "Nem\0   ""Valtoz""Igen\0"
 
 #define LEN_VBEEPCOUNTDOWN             "\006"
 #if defined(PCBI6X)
-  #define TR_VBEEPCOUNTDOWN              "SilentBeeps\0Voice\0"
+  #define TR_VBEEPCOUNTDOWN              "Csendes\0    ""Hang\0"
 #else
-  #define TR_VBEEPCOUNTDOWN              "SilentBeeps\0Voice\0Haptic"
+  #define TR_VBEEPCOUNTDOWN              "Csendes\0    ""Hang\0  ""Rezges"
 #endif
 
 #define LEN_VVARIOCENTER               "\006"
-#define TR_VVARIOCENTER                "Tone\0 ""Silent"
+#define TR_VVARIOCENTER                "Hang\0 ""Csend\0"
 
 #define LEN_CURVE_TYPES                "\010"
-#define TR_CURVE_TYPES                 "Standard""Custom\0"
+#define TR_CURVE_TYPES                 "Standard""Egyedi\0"
 
 #define LEN_RETA123                    "\001"
 
@@ -243,25 +243,25 @@
 #endif
 
 #if defined(AUDIO) || defined(PCBI6X)
-  #define TR_SOUND                     "Play Sound"
+  #define TR_SOUND                     "Hangjelzes"
 #else
   #define TR_SOUND                     "Beep\0     "
 #endif
 
 #if defined(HAPTIC)
-  #define TR_HAPTIC                    "Haptic\0   "
+  #define TR_HAPTIC                    "Rezges\0   "
 #else
   #define TR_HAPTIC                    "[Haptic]\0 "
 #endif
 
 #if defined(VOICE)
-  #define TR_PLAY_TRACK              "Play Track"
+  #define TR_PLAY_TRACK              "Hangfajl"
   #define TR_PLAY_BOTH                 "Play Both\0"
   #define TR_PLAY_VALUE                TR("Play Val\0 ", "Play Value")
 #else
   #define TR_PLAY_BOTH                 "[Play Bth]"
 #if defined(DFPLAYER)
-  #define TR_PLAY_TRACK                "Play Track"
+  #define TR_PLAY_TRACK                "Hangfajl"
   #define TR_PLAY_VALUE                TR("Play Val\0 ", "Play Value")
 #else
   #define TR_PLAY_TRACK                "[Play Trk]"
@@ -304,7 +304,7 @@
 #endif
 
 #if defined(PCBTARANIS)
-  #define TR_SF_SCREENSHOT             "Screenshot"
+  #define TR_SF_SCREENSHOT             "Kepmentes"
 #else
   #define TR_SF_SCREENSHOT
 #endif
@@ -316,13 +316,13 @@
 #define LEN_VFSWRESET                  TR("\004", "\011")
 
 #if defined(TELEMETRY_FRSKY)
-  #define TR_FSW_RESET_TELEM           TR("Telm", "Telemetry")
+  #define TR_FSW_RESET_TELEM           TR("Tele", "Telemetria")
 #else
   #define TR_FSW_RESET_TELEM
 #endif
 
 #if ROTARY_ENCODERS == 2
-  #define TR_FSW_RESET_ROTENC          TR("REa\0""REb\0", "RotEnc A\0""RotEnc B\0")
+  #define TR_FSW_RESET_ROTENC          TR("EnA\0""EnB\0", "Tekero A\0""Tekero B\0")
 #elif ROTARY_ENCODERS == 1
   #define TR_FSW_RESET_ROTENC          TR("R.E.", "RotEnc\0  ")
 #else
@@ -330,15 +330,15 @@
 #endif
 
 #if LCD_W >= 212
-  #define TR_FSW_RESET_TIMERS          "Timer 1\0 ""Timer 2\0 ""Timer 3\0 "
+  #define TR_FSW_RESET_TIMERS          "Ido 1\0    ""Ido 2\0    ""Ido 3\0"
 #else
-  #define TR_FSW_RESET_TIMERS          "Tmr1""Tmr2""Tmr3"
+  #define TR_FSW_RESET_TIMERS          "Ido1""Ido2""Ido3"
 #endif
 
-#define TR_VFSWRESET                   TR(TR_FSW_RESET_TIMERS "All\0" TR_FSW_RESET_TELEM TR_FSW_RESET_ROTENC, TR_FSW_RESET_TIMERS "Flight\0  " TR_FSW_RESET_TELEM TR_FSW_RESET_ROTENC)
+#define TR_VFSWRESET                   TR(TR_FSW_RESET_TIMERS "Mind\0" TR_FSW_RESET_TELEM TR_FSW_RESET_ROTENC, TR_FSW_RESET_TIMERS "Minden\0  " TR_FSW_RESET_TELEM TR_FSW_RESET_ROTENC)
 
 #define LEN_FUNCSOUNDS                 TR("\004", "\006")
-#define TR_FUNCSOUNDS                  TR("Bp1\0""Bp2\0""Bp3\0""Wrn1""Wrn2""Chee""Rata""Tick""Sirn""Ring""SciF""Robt""Chrp""Tada""Crck""Alrm", "Beep1 ""Beep2 ""Beep3 ""Warn1 ""Warn2 ""Cheep ""Ratata""Tick  ""Siren ""Ring  ""SciFi ""Robot ""Chirp ""Tada  ""Crickt""AlmClk")
+#define TR_FUNCSOUNDS                  TR("Bip1""Bip2""Bip3""Fig1""Fig2""Csip""Rata""Katt""Szir""Csrg""Scif""Robt""Csrp""Tada""Tucs""Ebrk", "Bip1  ""Bip2  ""Bip3  ""Figy1 ""Figy2 ""Csipog""Ratata""Katt  ""Szirna""Csenge""Sci-Fi""Robot ""Csirip""Tada  ""Tucsok""Ebresz")
 
 #define LEN_VTELEMCHNS                 "\004"
 
@@ -356,32 +356,32 @@
 #define STR_A                          (STR_VTELEMUNIT+4)
 
 #define LEN_VALARM                     "\003"
-#define TR_VALARM                      "---""Yel""Org""Red"
+#define TR_VALARM                      "---""Sar""Nar""Pir"
 
 #define LEN_VALARMFN                   "\001"
 #define TR_VALARMFN                    "<>"
 
 #define LEN_VTELPROTO                  "\007"
-#define TR_VTELPROTO                   "None\0  ""Hub\0   ""WSHHigh"
+#define TR_VTELPROTO                   "Nincs\0  ""Hub\0   ""WSHHigh"
 
   #define LEN_AMPSRC                   TR("\003", "\005")
-  #define TR_AMPSRC                    TR("---""A1\0""A2\0""A3\0""A4\0""FAS""Cel", "---\0 ""A1\0  ""A2\0  ""A3\0  ""A4\0  ""FAS\0 ""Cells")
+  #define TR_AMPSRC                    TR("---""A1\0""A2\0""A3\0""A4\0""FAS""Cel", "---\0 ""A1\0  ""A2\0  ""A3\0  ""A4\0  ""FAS\0 ""Cella")
   #define LEN_VOLTSRC                  TR("\003", "\005")
-  #define TR_VOLTSRC                   TR("A1\0""A2\0""A3\0""A4\0""FAS""Cel", "A1\0  ""A2\0  ""A3\0  ""A4\0  ""FAS\0 ""Cells")
+  #define TR_VOLTSRC                   TR("A1\0""A2\0""A3\0""A4\0""FAS""Cel", "A1\0  ""A2\0  ""A3\0  ""A4\0  ""FAS\0 ""Cella")
 
 #define LEN_VARIOSRC                   "\004"
 #if defined(TELEMETRY_FRSKY_SPORT)
-  #define TR_VARIOSRC                  "VSpd""A1\0 ""A2\0 ""dTE\0"
+  #define TR_VARIOSRC                  "VSeb""A1\0 ""A2\0 ""dTE\0"
 #else
-  #define TR_VARIOSRC                  "Alt\0""Alt+""VSpd""A1\0 ""A2\0"
+  #define TR_VARIOSRC                  "Mag\0""Mag+""Vseb""A1\0 ""A2\0"
 #endif
 
 #if defined(PCBI6X)
   #define LEN_VTELEMSCREENTYPE         "\004"
-  #define TR_VTELEMSCREENTYPE          "None""Nums""Bars""INAV"
+  #define TR_VTELEMSCREENTYPE          "Ninc""Szam""Oszl""INAV"
 #else
   #define LEN_VTELEMSCREENTYPE         "\006"
-  #define TR_VTELEMSCREENTYPE          "None\0 ""Nums\0 ""Bars\0 ""Script"
+  #define TR_VTELEMSCREENTYPE          "Nincs\0""Szam\0 ""Oszl\0 ""Script"
 #endif
 
 #define LEN_GPSFORMAT                  "\004"
@@ -389,33 +389,33 @@
 
 #define LEN2_VTEMPLATES                12
 #define LEN_VTEMPLATES                 "\014"
-#define TR_TEMPLATE_CLEAR_MIXES        "Clear Mixes "
-#define TR_TEMPLATE_SIMPLE_4CH         "Simple 4-CH "
-#define TR_TEMPLATE_STICKY_TCUT        "Sticky-T-Cut"
-#define TR_TEMPLATE_VTAIL              "V-Tail      "
+#define TR_TEMPLATE_CLEAR_MIXES        "Mixek torles"
+#define TR_TEMPLATE_SIMPLE_4CH         "Egyszeru 4CH"
+#define TR_TEMPLATE_STICKY_TCUT        "Rogzito-Cut "
+#define TR_TEMPLATE_VTAIL              "V-farok     "
 #define TR_TEMPLATE_DELTA              "Elevon\\Delta"
 #define TR_TEMPLATE_ECCPM              "eCCPM       "
-#define TR_TEMPLATE_HELI               "Heli Setup  "
-#define TR_TEMPLATE_SERVO_TEST         "Servo Test  "
+#define TR_TEMPLATE_HELI               "Heli Beáll. "
+#define TR_TEMPLATE_SERVO_TEST         "Szervo teszt"
 
 #define LEN_VSWASHTYPE                 "\004"
 #define TR_VSWASHTYPE                  "---\0""120\0""120X""140\0""90\0"
 
 #if defined(PCBHORUS)
   #define LEN_VKEYS                    "\005"
-  #define TR_VKEYS                     "Menu\0""Exit\0""Enter""Up\0  ""Down\0""Right""Left\0"
+  #define TR_VKEYS                     "Menü\0""Kil.\0""Enter""Fel\0 ""Le\0  ""Jobb ""Bal\0"
 #elif defined(PCBXLITE)
   #define LEN_VKEYS                    "\005"
-  #define TR_VKEYS                     "Shift""Exit\0""Enter""Down\0""Up\0  ""Right""Left\0"
+  #define TR_VKEYS                     "Shift""Kil.\0""Enter""Le\0  ""Fel\0 ""Jobb ""Bal\0"
 #elif defined(PCBTARANIS)
   #define LEN_VKEYS                    "\005"
-  #define TR_VKEYS                     "Menu\0""Exit\0""Enter""Page\0""Plus\0""Minus"
+  #define TR_VKEYS                     "Menü\0""Kil.\0""Enter""Oldal\0""Plusz""Mínus"
 #elif defined(PCBI6X)
   #define LEN_VKEYS                    "\004"
-  #define TR_VKEYS                     "Menu""Exit""Down""Up  ""Bind"
+  #define TR_VKEYS                     "Menü" "Kil." "Le  " "Fel " "Bind"
 #else
   #define LEN_VKEYS                    "\005"
-  #define TR_VKEYS                     "Menu\0""Exit\0""Down\0""Up\0  ""Right""Left\0"
+  #define TR_VKEYS                     "Menü\0""Kil.\0""Le\0   ""Fel\0    ""Jobb ""Bal\0"
 #endif
 
 #define LEN_VRENCODERS                 "\003"
@@ -428,12 +428,12 @@
 #define LEN_VSWITCHES                  "\003"
 #define LEN_VSRCRAW                    "\004"
 
-#define TR_STICKS_VSRCRAW              "\307Rud""\307Ele""\307Thr""\307Ail"
+#define TR_STICKS_VSRCRAW              "\307Old""\307Mag""\307Gáz""\307Csű"
 
 #if defined(PCBHORUS)
-  #define TR_TRIMS_VSRCRAW             "\313Rud""\313Ele""\313Thr""\313Ail""\313T5\0""\313T6\0"
+  #define TR_TRIMS_VSRCRAW             "\313Old""\313Mag""\313Gáz""\313Csű""\313T5\0""\313T6\0"
 #else
-  #define TR_TRIMS_VSRCRAW             "\313Rud""\313Ele""\313Thr""\313Ail"
+  #define TR_TRIMS_VSRCRAW             "\313Old""\313Mag""\313Gáz""\313Csű"
 #endif
 
 #if defined(PCBX12S)
@@ -475,10 +475,10 @@
 #define TR_ROTENC_SWITCHES
 
 #if !defined(PCBTARANIS) && !defined(PCBHORUS)  && !defined(PCBI6X)
-  #define TR_2POS_SWITCHES             "THR""RUD""ELE""AIL""GEA""TRN"
+  #define TR_2POS_SWITCHES             "Gáz""Old""Mag""Csű""Fut""Edz"
 #endif
 
-#define TR_ON_ONE_SWITCHES             "ON\0""One"
+#define TR_ON_ONE_SWITCHES             "BE\0""Egy"
 
 #if defined(PCBTARANIS) || defined(PCBHORUS) || defined(PCBI6X)
   // only special switches here
@@ -494,12 +494,12 @@
 #endif
 
   #define TR_RESERVE_VSRCRAW           "[--]"
-  #define TR_EXTRA_VSRCRAW             "Batt""Time""GPS\0" TR_RESERVE_VSRCRAW TR_RESERVE_VSRCRAW TR_RESERVE_VSRCRAW TR_RESERVE_VSRCRAW "Tmr1""Tmr2""Tmr3"
+  #define TR_EXTRA_VSRCRAW             "Akk.""Idő ""GPS\0" TR_RESERVE_VSRCRAW TR_RESERVE_VSRCRAW TR_RESERVE_VSRCRAW TR_RESERVE_VSRCRAW "Idz1""Idz2""Idz3"
 
 #define TR_VSRCRAW                     "---\0" TR_STICKS_VSRCRAW TR_POTS_VSRCRAW TR_ROTARY_ENCODERS "MAX\0" TR_CYC_VSRCRAW TR_TRIMS_VSRCRAW TR_SW_VSRCRAW TR_EXTRA_VSRCRAW
 
 #define LEN_VTMRMODES                  "\003"
-#define TR_VTMRMODES                   "OFF""ON\0""THs""TH%""THt"
+#define TR_VTMRMODES                   "KI ""BE\0""Gáz""G% ""Gtr"
 
 #define LEN_VTRAINERMODES              "\015"
 #define TR_VTRAINER_MASTER_JACK        "Master/Jack\0 "
@@ -510,27 +510,27 @@
 #define TR_VTRAINER_BLUETOOTH          TR("Master/BT\0        ""Slave/BT\0", "Master/Bluetooth\0 ""Slave/Bluetooth\0  ")
 
 #define LEN_VFAILSAFE                  "\011"
-#define TR_VFAILSAFE                   "Not set\0 ""Hold\0    ""Custom\0  ""No pulses""Receiver\0"
+#define TR_VFAILSAFE                   "Nincs\0   ""Tart\0    ""Egyedi\0  ""Nincs jel""Vevő\0"
 
 
 #define LEN_VSENSORTYPES               "\012"
-#define TR_VSENSORTYPES                "Custom\0   ""Calculated"
+#define TR_VSENSORTYPES                "Egyedi\0    ""Számított"
 
 #define LEN_VFORMULAS                  "\010"
-#define TR_VFORMULAS                   "Add\0    ""Average\0""Min\0    ""Max\0    ""Multiply""Totalize""Cell\0   ""Consumpt""Distance"
+#define TR_VFORMULAS                   "Össz\0   ""Átlag\0  ""Min\0    ""Max\0    ""Szorzás ""Összesen""Cella\0  ""Fogyaszt""Távolság"
 
 #define LEN_VPREC                      "\004"
 #define TR_VPREC                       "0.--""0.0 ""0.00"
 
 #define LEN_VCELLINDEX                 "\007"
-#define TR_VCELLINDEX                  "Lowest\0""1\0     ""2\0     ""3\0     ""4\0     ""5\0     ""6\0     ""Highest""Delta\0"
+#define TR_VCELLINDEX                  "Legalsó\0""1\0     ""2\0     ""3\0     ""4\0     ""5\0     ""6\0     ""Legfelső""Delta\0"
 
 #if defined(PCBX10) || defined(PCBXLITE)
 #define LEN_VANTENNATYPES              "\010"
-#define TR_VANTENNATYPES               "Internal""External"
+#define TR_VANTENNATYPES               "Belső   ""Külső"
 #else
 #define LEN_VANTENNATYPES              "\010"
-#define TR_VANTENNATYPES               "Internal""Ext+Int\0"
+#define TR_VANTENNATYPES               "Belső   ""Küls+Be\0"
 #endif
 
 // ZERO TERMINATED STRINGS
@@ -551,15 +551,15 @@
 #elif defined(PCBI6X)
   #define TR_ENTER                     "[OK]"
 #else
-  #define TR_ENTER                     "[MENU]"
+  #define TR_ENTER                     "[MENÜ]"
 #endif
 
 #if defined(PCBHORUS)
-  #define TR_EXIT                      "[RTN]"
+  #define TR_EXIT                      "[VISS]"
 #elif defined(PCBI6X)
-  #define TR_EXIT                      "[CANCEL]"
+  #define TR_EXIT                      "[MÉGSE]"
 #else
-  #define TR_EXIT                      "[EXIT]"
+  #define TR_EXIT                      "[KIL.]"
 #endif
 
 #if defined(PCBTARANIS)
@@ -569,603 +569,602 @@
   #define OFS_EXIT                     sizeof(TR_ENTER)
 #endif
 
-#define TR_FREE                        "free"
-#define TR_DELETEMODEL                 "DELETE" BREAKSPACE "MODEL"
-#define TR_COPYINGMODEL                "Copying model..."
-#define TR_MOVINGMODEL                 "Moving model..."
-#define TR_LOADINGMODEL                "Loading model..."
-#define TR_NAME                        "Name"
-#define TR_MODELNAME                   "Model name"
-#define TR_PHASENAME                   "Mode name"
-#define TR_MIXNAME                     "Mix name"
-#define TR_INPUTNAME                   TR("Input", "Input name")
-#define TR_EXPONAME                    TR("Name", "Line name")
-#define TR_BITMAP                      "Model image"
-#define TR_TIMER                       TR("Timer", "Timer ")
-#define TR_ELIMITS                     TR("E.Limits", "Extended limits")
-#define TR_ETRIMS                      TR("E.Trims", "Extended trims")
-#define TR_TRIMINC                     "Trim Step"
-#define TR_DISPLAY_TRIMS               TR("Show Trims", "Display trims")
-#define TR_TTRACE                      TR("T-Source", INDENT "Source")
-#define TR_TTRIM                       TR("T-Trim", INDENT "Trim idle only")
-#define TR_BEEPCTR                     TR("Ctr Beep", "Center Beep")
-#define TR_USE_GLOBAL_FUNCS            TR("Glob.Funcs", "Use global funcs")
+#define TR_FREE                        "szabad"
+#define TR_DELETEMODEL                 "TÖRLÉS" BREAKSPACE "MODELL"
+#define TR_COPYINGMODEL                "Modell másolása..."
+#define TR_MOVINGMODEL                 "Modell áthelyezése..."
+#define TR_LOADINGMODEL                "Modell betöltése..."
+#define TR_NAME                        "Név"
+#define TR_MODELNAME                   "Modell neve"
+#define TR_PHASENAME                   "Mod neve"
+#define TR_MIXNAME                     "Mix neve"
+#define TR_INPUTNAME                   TR("Bemenet", "Bemenet neve"")
+#define TR_EXPONAME                    TR("Név", "Sor neve")
+#define TR_BITMAP                      "Model képe"
+#define TR_TIMER                       TR("Időzítő", "Időzítő")
+#define TR_ELIMITS                     TR("Kit.hat.", "Kiterjesztett határok")
+#define TR_ETRIMS                      TR("Kit.trim", "Kiterjesztett trimmek")
+#define TR_TRIMINC                     "Trim lépés"
+#define TR_DISPLAY_TRIMS               TR("Trimmek mutatása", "Trimmek megjelenítése")
+#define TR_TTRACE                      TR("T-Forrás", INDENT "Forrás")
+#define TR_TTRIM                       TR("T-Trim", INDENT "Csak alapjárati trim)
+#define TR_BEEPCTR                     TR("Közép síp", "Közép sípszó
+#define TR_USE_GLOBAL_FUNCS            TR("Glob. funk.", "Globális funkciók")
 #define TR_PROTO                       TR(INDENT "Proto", INDENT "Protocol")
-  #define TR_PPMFRAME                  INDENT "PPM frame"
-  #define TR_REFRESHRATE               TR(INDENT "Refresh", INDENT "Refresh rate")
-  #define STR_WARN_BATTVOLTAGE         TR(INDENT "Output is VBAT: ", INDENT "Warning: output level is VBAT: ")
+  #define TR_PPMFRAME                  INDENT "PPM keret"
+  #define TR_REFRESHRATE               TR(INDENT "Frissítés", INDENT "Frissítési frekvencia")
+  #define STR_WARN_BATTVOLTAGE         TR(INDENT "A kimenet VBAT: ", INDENT "Figyelmeztetés: a kimeneti szint VBAT:")
 #define TR_MS                          "ms"
-#define TR_SWITCH                      "Switch"
-#define TR_TRIMS                       "Trims"
-#define TR_FADEIN                      "Fade in"
-#define TR_FADEOUT                     "Fade out"
-#define TR_DEFAULT                     "(default)"
+#define TR_SWITCH                      "Kapcsoló"
+#define TR_TRIMS                       "Trimmek"
+#define TR_FADEIN                      "Feltűnés"
+#define TR_FADEOUT                     "Eltűnés"
+#define TR_DEFAULT                     "(alapértelmezett)"
 #define TR_CHECKTRIMS                  CENTER "\006Check\012trims"
 #define OFS_CHECKTRIMS                 CENTER_OFS+(9*FW)
-#define TR_SWASHTYPE                   "Swash Type"
-#define TR_COLLECTIVE                  TR("Collective", "Coll. pitch source")
-#define TR_AILERON                     TR("Lateral cyc.", "Lateral cyc. source")
-#define TR_ELEVATOR                    TR("Long. cyc.", "Long. cyc. source")
-#define TR_SWASHRING                   "Swash Ring"
-#define TR_ELEDIRECTION                "ELE Direction"
-#define TR_AILDIRECTION                "AIL Direction"
-#define TR_COLDIRECTION                "PIT Direction"
-#define TR_MODE                        "Mode"
-#define TR_SUBTYPE                     INDENT "Subtype"
-#define TR_NOFREEEXPO                  "No free expo!"
-#define TR_NOFREEMIXER                 "No free mixer!"
-#define TR_SOURCE                      "Source"
-#define TR_WEIGHT                      "Weight"
-#define TR_EXPO                        TR("Expo", "Exponential")
-#define TR_SIDE                        "Side"
-#define TR_DIFFERENTIAL                "Differ"
-#define TR_OFFSET                      "Offset"
-#define TR_TRIM                        "Trim"
-#define TR_DREX                        "DRex"
-#define DREX_CHBOX_OFFSET              30
-#define TR_CURVE                       "Curve"
-#define TR_FLMODE                      TR("Mode", "Modes")
-#define TR_MIXWARNING                  "Warning"
-#define TR_OFF                         "OFF"
-#define TR_MULTPX                      "Multiplex"
-#define TR_DELAYDOWN                   "Delay dn"
-#define TR_DELAYUP                     "Delay up"
-#define TR_SLOWDOWN                    "Slow  dn"
-#define TR_SLOWUP                      "Slow  up"
-#define TR_MIXER                       "MIXER"
-#define TR_CV                          "CV"
-#define TR_GV                          TR("G", "GV")
-#define TR_ACHANNEL                    "A\004channel"
-#define TR_RANGE                       "Range"
-#define TR_CENTER                      "Center"
-#define TR_BAR                         "Bar"
-#define TR_ALARM                       "Alarm"
-#define TR_USRDATA                     TR("UsrData", "User data")
-#define TR_BLADES                      "Blades/Poles"
-#define TR_SCREEN                      "Screen\001"
-#define TR_SOUND_LABEL                 "Sound"
-#define TR_LENGTH                      "Length"
-#define TR_BEEP_LENGTH                 "Beep length"
-#define TR_SPKRPITCH                   "Beep pitch"
-#define TR_HAPTIC_LABEL                "Haptic"
-#define TR_HAPTICSTRENGTH              "Strength"
-#define TR_CONTRAST                    "Contrast"
-#define TR_ALARMS_LABEL                "Alarms"
-#define TR_BATTERY_RANGE               TR("Batt. range", "Battery meter range")
-#define TR_BATTERYWARNING              "Battery low"
-#define TR_INACTIVITYALARM             "Inactivity"
-#define TR_MEMORYWARNING               "Memory low"
-#define TR_ALARMWARNING                "Sound off"
-#define TR_RSSISHUTDOWNALARM           TR("Rssi Shutdown", INDENT "Check Rssi on Shutdown")
-#define TR_MODEL_STILL_POWERED         "Model still powered"
-#define TR_MODEL_SHUTDOWN              "Shutdown ?"
-#define TR_PRESS_ENTER_TO_CONFIRM      "Press enter to confirm"
-#define TR_RENAVIG                     "RotEnc Navig"
-#define TR_THROTTLE_LABEL              "Throttle"
-#define TR_THROTTLEREVERSE             TR("T-Reverse", INDENT "Reverse")
-#define TR_TIMER_NAME                  INDENT "Name"
-#define TR_MINUTEBEEP                  TR(INDENT "Minute", INDENT "Minute call")
-#define TR_BEEPCOUNTDOWN               INDENT "Countdown"
-#define TR_PERSISTENT                  TR(INDENT "Persist.", INDENT "Persistent")
-#define TR_BACKLIGHT_LABEL             "Backlight"
-#define TR_BLDELAY                     "Duration"
-#define TR_BLONBRIGHTNESS              INDENT "ON brightness"
-#define TR_BLOFFBRIGHTNESS             INDENT "OFF brightness"
-#define TR_BLCOLOR                     INDENT "Color"
-#define TR_SPLASHSCREEN                "Splash screen"
-#define TR_THROTTLEWARNING             TR(INDENT "T-Warning", INDENT "Throttle state")
-#define TR_SWITCHWARNING               TR(INDENT "S-Warning", INDENT "Switch positions")
-#define TR_POTWARNINGSTATE             TR(INDENT "Pot&Slid.", INDENT "Pots & sliders")
-#define TR_SLIDERWARNING               TR(INDENT "Slid. pos.", INDENT "Slider positions")
-#define TR_POTWARNING                  TR(INDENT "Pot warn.", INDENT "Pot positions")
-#define TR_TIMEZONE                    TR("Time Zone", INDENT "Time zone")
-#define TR_ADJUST_RTC                  TR("Adjust RTC", INDENT "Adjust RTC")
-#define TR_GPS                         "GPS"
-#define TR_RXCHANNELORD                TR("Def chan order", "Default channel order")
-#define TR_STICKS                      "Axis"
-#define TR_STICK_DEADZONE              "Dead zone"
-#define TR_POTS                        "Pots"
-#define TR_SWITCHES                    "Switches"
-#define TR_SWITCHES_DELAY              TR("Play delay", "Play delay (sw. mid pos)")
-#define TR_SLAVE                       CENTER "Slave"
-#define TR_MODESRC                     "Mode\006% Source"
-#define TR_MULTIPLIER                  "Multiplier"
-#define TR_CAL                         "Cal"
-#define TR_VTRIM                       "Trim- +"
-#define TR_BG                          "BG:"
+#define TR_SWASHTYPE                   "Lengőtárcsa típus"
+#define TR_COLLECTIVE                TR("Kollektív", "Kollektív emelkedés forrása")
+#define TR_AILERON                   TR("Oldalsó ciklikus", "Oldalsó ciklikus forrása")
+#define TR_ELEVATOR                  TR("Hosszanti ciklikus", "Hosszanti ciklikus forrása")
+#define TR_SWASHRING                 "Lengőtárcsa gyűrű"
+#define TR_ELEDIRECTION              "ELE irány"
+#define TR_AILDIRECTION              "AIL irány"
+#define TR_COLDIRECTION              "PIT irány"
+#define TR_MODE                      "Mód"
+#define TR_SUBTYPE                   INDENT "Altípus"
+#define TR_NOFREEEXPO                "Nincs szabad expo!"
+#define TR_NOFREEMIXER               "Nincs szabad keverő!"
+#define TR_SOURCE                    "Forrás"
+#define TR_WEIGHT                    "Súly"
+#define TR_EXPO                      TR("Expo", "Exponenciális")
+#define TR_SIDE                      "Oldal"
+#define TR_DIFFERENTIAL              "Differ."
+#define TR_OFFSET                    "Eltolás"
+#define TR_TRIM                      "Trim"
+#define TR_DREX                      "DRex"
+#define DREX_CHBOX_OFFSET            30
+#define TR_CURVE                     "Görbe"
+#define TR_FLMODE                    TR("Mód", "Módok")
+#define TR_MIXWARNING                "Figyelmeztetés"
+#define TR_OFF                       "KI"
+#define TR_MULTPX                    "Multiplex"
+#define TR_DELAYDOWN                 "Késleltetés le"
+#define TR_DELAYUP                   "Késleltetés fel"
+#define TR_SLOWDOWN                  "Lassítás le"
+#define TR_SLOWUP                    "Lassítás fel"
+#define TR_MIXER                     "KEVERŐ"
+#define TR_CV                        "CV"
+#define TR_GV                        TR("G", "GV")
+#define TR_ACHANNEL                  "A\004csatorna"
+#define TR_RANGE                     "Tartomány"
+#define TR_CENTER                    "Közép"
+#define TR_BAR                       "Sáv"
+#define TR_ALARM                     "Riasztás"
+#define TR_USRDATA                   TR("Felh. adat", "Felhasználói adatok")
+#define TR_BLADES                    "Lapátok/Pólusok"
+#define TR_SCREEN                    "Képernyő\001"
+#define TR_SOUND_LABEL               "Hang"
+#define TR_LENGTH                    "Hossz"
+#define TR_BEEP_LENGTH               "Síp hossza"
+#define TR_SPKRPITCH                 "Síp magassága"
+#define TR_HAPTIC_LABEL              "Haptikus"
+#define TR_HAPTICSTRENGTH            "Erősség"
+#define TR_CONTRAST                  "Kontraszt"
+#define TR_ALARMS_LABEL              "Riasztások"
+#define TR_BATTERY_RANGE             TR("Akku tart.", "Akkumulátor mérő tartomány")
+#define TR_BATTERYWARNING            "Alacsony akkumulátor"
+#define TR_INACTIVITYALARM           "Inaktivitás"
+#define TR_MEMORYWARNING             "Kevés memória"
+#define TR_ALARMWARNING              "Hang ki"
+#define TR_RSSISHUTDOWNALARM         TR("RSSI leállítás", INDENT "RSSI ellenőrzése leállításkor")
+#define TR_MODEL_STILL_POWERED       "A modell még be van kapcsolva"
+#define TR_MODEL_SHUTDOWN            "Leállítás?"
+#define TR_PRESS_ENTER_TO_CONFIRM    "Nyomja meg az Entert a megerősítéshez"
+#define TR_RENAVIG                   "RotEnc navigáció"
+#define TR_THROTTLE_LABEL            "Gázkar"
+#define TR_THROTTLEREVERSE           TR("G-Fordított", INDENT "Fordított")
+#define TR_TIMER_NAME                INDENT "Név"
+#define TR_MINUTEBEEP                TR(INDENT "Perc", INDENT "Percenkénti hangjelzés")
+#define TR_BEEPCOUNTDOWN             INDENT "Visszaszámlálás"
+#define TR_PERSISTENT                TR(INDENT "Tartós", INDENT "Tartós")
+#define TR_BACKLIGHT_LABEL           "Háttérvilágítás"
+#define TR_BLDELAY                   "Időtartam"
+#define TR_BLONBRIGHTNESS            INDENT "BE fényerő"
+#define TR_BLOFFBRIGHTNESS           INDENT "KI fényerő"
+#define TR_BLCOLOR                   INDENT "Szín"
+#define TR_SPLASHSCREEN              "Indítóképernyő"
+#define TR_THROTTLEWARNING           TR(INDENT "G-Figyelm.", INDENT "Gázkar állapota")
+#define TR_SWITCHWARNING             TR(INDENT "K-Figyelm.", INDENT "Kapcsolóállások")
+#define TR_POTWARNINGSTATE           TR(INDENT "Pot&Csúsz.", INDENT "Potméterek és csúszkák")
+#define TR_SLIDERWARNING             TR(INDENT "Csúsz. poz.", INDENT "Csúszkaállások")
+#define TR_POTWARNING                TR(INDENT "Pot. figyelm.", INDENT "Potméterállások")
+#define TR_TIMEZONE                  TR("Időzóna", INDENT "Időzóna")
+#define TR_ADJUST_RTC                TR("RTC beállítása", INDENT "RTC beállítása")
+#define TR_GPS                       "GPS"
+#define TR_RXCHANNELORD              TR("Alapért. csatornasorrend", "Alapértelmezett csatornasorrend")
+#define TR_STICKS                    "Tengelyek"
+#define TR_STICK_DEADZONE            "Holtzóna"
+#define TR_POTS                      "Potméterek"
+#define TR_SWITCHES                  "Kapcsolók"
+#define TR_SWITCHES_DELAY            TR("Lejátszási késleltetés", "Lejátszási késleltetés (kapcs. középállás)")
+#define TR_SLAVE                     CENTER "Tanuló"
+#define TR_MODESRC                   "Mód\006% Forrás"
+#define TR_MULTIPLIER                "Szorzó"
+#define TR_CAL                       "Kal."
+#define TR_VTRIM                     "Trim- +"
+#define TR_BG                        "BG:"
 #if defined(PCBHORUS)
-  #define TR_MENUTOSTART               "Press [Enter] to start"
-  #define TR_SETMIDPOINT               "Center sticks/pots/sliders and press [Enter]"
-  #define TR_MOVESTICKSPOTS            "Move sticks/pots/sliders and press [Enter]"
+  #define TR_MENUTOSTART             "Nyomja meg az [Entert] a kezdéshez"
+  #define TR_SETMIDPOINT             "Középhelyzetbe a karokat/potikat/csúszkákat, majd nyomja meg az [Entert]"
+  #define TR_MOVESTICKSPOTS          "Mozgassa a karokat/potikat/csúszkákat, majd nyomja meg az [Entert]"
 #elif defined(COLORLCD)
-  #define TR_MENUTOSTART               TR_ENTER " TO START"
-  #define TR_SETMIDPOINT               "CENTER STICKS/SLIDERS"
-  #define TR_MOVESTICKSPOTS            "MOVE STICKS/POTS"
-  #define TR_MENUWHENDONE              TR_ENTER " WHEN DONE"
+  #define TR_MENUTOSTART               TR_ENTER " INDÍTÁSHOZ"
+  #define TR_SETMIDPOINT               "KAROK/CSÚSZKÁK KÖZÉPRE"
+  #define TR_MOVESTICKSPOTS            "MOZGASSA A KAROKAT/POTIKAT"
+  #define TR_MENUWHENDONE              TR_ENTER " HA KÉSZ"
 #else
-  #define TR_MENUTOSTART               CENTER "\010" TR_ENTER " TO START"
-  #define TR_SETMIDPOINT               TR(CENTER "\004SET AXIS MIDPOINT", CENTER "\004CENTER AXIS/SLIDERS")
-  #define TR_MOVESTICKSPOTS            CENTER "\006MOVE AXIS/POTS"
-  #define TR_MENUWHENDONE              CENTER "\006" TR_ENTER " WHEN DONE"
+  #define TR_MENUTOSTART               CENTER "\010" TR_ENTER " INDÍTÁSHOZ"
+  #define TR_SETMIDPOINT               TR(CENTER "\004TENGELY KÖZÉP BEÁLL.", CENTER "\004TENGELY/CSÚSZKÁK KÖZÉPRE")
+  #define TR_MOVESTICKSPOTS            CENTER "\006TENGELY/POTIK MOZGATÁSA"
+  #define TR_MENUWHENDONE              CENTER "\006" TR_ENTER " HA KÉSZ"
 #endif
-#define TR_RXBATT                      "Rx Batt:"
+#define TR_RXBATT                      "Rx Akku:"
 #define TR_TXnRX                       "Tx:\0Rx:"
 #define OFS_RX                         4
-#define TR_ACCEL                       "Acc:"
-#define TR_NODATA                      CENTER "NO DATA"
-#define TR_TOTTM1TM2THRTHP             "\037\146SES\036TM1\037\146TM2\036THR\037\146TH%"
-#define TR_TMR1LATMAXUS                "Tmr1Lat max\037\124us"
+#define TR_ACCEL                       "Gyors:"
+#define TR_NODATA                      CENTER "NINCS ADAT"
+#define TR_TOTTM1TM2THRTHP             "\037\146ÖSSZ\036TM1\037\146TM2\036GÁZ\037\146G%"
+#define TR_TMR1LATMAXUS                "Tmr1Késl max\037\124us"
 #define STR_US                         (STR_TMR1LATMAXUS+13)
-#define TR_TMR1LATMINUS                "Tmr1Lat min\037\124us"
+#define TR_TMR1LATMINUS                "Tmr1Késl min\037\124us"
 #define TR_TMR1JITTERUS                "Tmr1 Jitter\037\124us"
 
   #define TR_TMIXMAXMS                 "Tmix max"
-  #define TR_FREESTACKMINB             "Free stack"
+  #define TR_FREESTACKMINB             "Szabad stack"
 
-#define TR_MENUTORESET                 CENTER TR_ENTER " to reset"
+#define TR_MENUTORESET                 CENTER TR_ENTER " a törléshez"
 #define TR_PPM_TRAINER                 "TR"
-#define TR_CH                          "CH"
-#define TR_MODEL                       "MODEL"
+#define TR_CH                          "CS"
+#define TR_MODEL                       "MODELL"
 #define TR_FM                          "FM"
 #define TR_MIX                         "MIX"
-#define TR_EEPROMLOWMEM                "EEPROM low mem"
-#define TR_ALERT                       "\016ALERT"
-#define TR_PRESSANYKEYTOSKIP           "Press any key to skip"
-#define TR_THROTTLENOTIDLE             "Throttle not idle"
-#define TR_ALARMSDISABLED              "Alarms disabled"
-#define TR_PRESSANYKEY                 TR("\010Press any Key", "Press any key")
-#define TR_BADEEPROMDATA               "Bad EEprom data"
-#define TR_BAD_RADIO_DATA              "Bad radio data"
-#define TR_EEPROMFORMATTING            "Formatting EEPROM"
-#define TR_STORAGE_FORMAT              "Storage preparation"
-#define TR_EEPROMOVERFLOW              "EEPROM overflow"
-#define TR_MENURADIOSETUP              "RADIO SETUP"
-#define TR_MENUDATEANDTIME             "DATE AND TIME"
-#define TR_MENUTRAINER                 "TRAINER"
-#define TR_MENUSPECIALFUNCS            "GLOBAL FUNCTIONS"
-#define TR_MENUVERSION                 "VERSION"
-#define TR_MENU_RADIO_SWITCHES         TR("SWITCHES", "SWITCHES TEST")
-#define TR_MENU_RADIO_ANALOGS          TR("ANALOGS", "ANALOGS TEST")
-#define TR_MENUCALIBRATION             "CALIBRATION"
+#define TR_EEPROMLOWMEM                "Kevés EEPROM memória"
+#define TR_ALERT                       "\016FIGYELMEZTETÉS"
+#define TR_PRESSANYKEYTOSKIP           "Nyomjon meg egy gombot a kihagyáshoz"
+#define TR_THROTTLENOTIDLE             "A gázkar nincs alaphelyzetben"
+#define TR_ALARMSDISABLED              "Riasztások letiltva"
+#define TR_PRESSANYKEY                 TR("\010Nyomjon meg egy gombot", "Nyomjon meg egy gombot")
+#define TR_BADEEPROMDATA               "Hibás EEPROM adat"
+#define TR_BAD_RADIO_DATA              "Hibás rádióadat"
+#define TR_EEPROMFORMATTING            "EEPROM formázása"
+#define TR_STORAGE_FORMAT              "Tárhely előkészítése"
+#define TR_EEPROMOVERFLOW              "EEPROM túlcsordulás"
+#define TR_MENURADIOSETUP              "RÁDIÓ BEÁLLÍTÁSA"
+#define TR_MENUDATEANDTIME             "DÁTUM ÉS IDŐ"
+#define TR_MENUTRAINER                 "TANULÓ"
+#define TR_MENUSPECIALFUNCS            "GLOBÁLIS FUNKCIÓK"
+#define TR_MENUVERSION                 "VERZIÓ"
+#define TR_MENU_RADIO_SWITCHES         TR("KAPCSOLÓK", "KAPCSOLÓK TESZTJE")
+#define TR_MENU_RADIO_ANALOGS          TR("ANALÓGOK", "ANALÓGOK TESZTJE")
+#define TR_MENUCALIBRATION             "KALIBRÁLÁS"
 #if defined(COLORLCD)
-  #define TR_TRIMS2OFFSETS             "Trims => Subtrims"
+  #define TR_TRIMS2OFFSETS             "Trimmek => Subtrimmek"
 #else
-  #define TR_TRIMS2OFFSETS             "\006Trims => Subtrims"
+  #define TR_TRIMS2OFFSETS             "\006Trimmek => Subtrimmek"
 #endif
-#define TR_CHANNELS2FAILSAFE            "Channels=>Failsafe"
-#define TR_MENUMODELSEL                TR("MODELSEL", "MODEL SELECTION")
-#define TR_MENUSETUP                   TR("SETUP", "MODEL SETUP")
-#define TR_MENUFLIGHTMODES             "FLIGHT MODES"
-#define TR_MENUFLIGHTMODE              "FLIGHT MODE"
-#define TR_MENUHELISETUP               "HELI SETUP"
+#define TR_CHANNELS2FAILSAFE           "Csatornák=>Failsafe"
+#define TR_MENUMODELSEL                TR("MODELLVÁLT", "MODELL VÁLASZTÁS")
+#define TR_MENUSETUP                   TR("BEÁLL.", "MODELL BEÁLLÍTÁS")
+#define TR_MENUFLIGHTMODES             "REPÜLÉSI MÓDOK"
+#define TR_MENUFLIGHTMODE              "REPÜLÉSI MÓD"
+#define TR_MENUHELISETUP               "HELIKOPTER BEÁLLÍTÁS"
 
-  #define TR_MENUINPUTS                "INPUTS"
-  #define TR_MENULIMITS                "OUTPUTS"
-#define TR_MENUCURVES                  "CURVES"
-#define TR_MENUCURVE                   "CURVE"
-#define TR_MENULOGICALSWITCH           "LOGICAL SWITCH"
-#define TR_MENULOGICALSWITCHES         "LOGICAL SWITCHES"
-#define TR_MENUCUSTOMFUNC              "SPECIAL FUNCTIONS"
-#define TR_MENUCUSTOMSCRIPTS           "CUSTOM SCRIPTS"
-#define TR_MENUTELEMETRY               "TELEMETRY"
-#define TR_MENUTEMPLATES               "TEMPLATES"
-#define TR_MENUSTAT                    "STATS"
-#define TR_MENUDEBUG                   "DEBUG"
-#define TR_MONITOR_CHANNELS1           "CHANNELS MONITOR 1-8"
-#define TR_MONITOR_CHANNELS2           "CHANNELS MONITOR 9-16"
-#define TR_MONITOR_CHANNELS3           "CHANNELS MONITOR 17-24"
-#define TR_MONITOR_CHANNELS4           "CHANNELS MONITOR 25-32"
-#define TR_MONITOR_SWITCHES            "LOGICAL SWITCHES MONITOR"
-#define TR_MONITOR_OUTPUT_DESC         "Outputs"
-#define TR_MONITOR_MIXER_DESC          "Mixers"
-  #define TR_RECEIVER_NUM              TR(INDENT "RxNum", INDENT "Receiver No.")
-  #define TR_RECEIVER                  INDENT "Receiver"
-#define TR_MULTI_RFTUNE                TR(INDENT "Freq tune",INDENT "RF Freq. fine tune")
-#define TR_MULTI_TELEMETRY             "Telemetry"
-#define TR_MULTI_VIDFREQ               TR(INDENT "Vid. freq.", INDENT "Video frequency")
-#define TR_MULTI_RFPOWER               INDENT "RF Power"
-#define TR_MULTI_OPTION                TR(INDENT "Option", INDENT "Option value")
-#define TR_MULTI_AUTOBIND              TR(INDENT "Autobind",INDENT "Bind on powerup")
-#define TR_MULTI_DSM_AUTODTECT         TR(INDENT "Autodetect", INDENT "Autodetect format")
-#define TR_MULTI_LOWPOWER              TR(INDENT "Low power", INDENT "Low power mode")
-#define TR_MODULE_TELEMETRY            TR(INDENT "S.Port", INDENT "S.Port link")
-#define TR_MODULE_TELEM_ON             TR("ON", "Enabled")
-#define TR_DISABLE_INTERNAL            TR("Disable int.", "Disable internal RF")
-#define TR_MODULE_NO_SERIAL_MODE       TR("!serial mode", "Not in serial mode")
-#define TR_MODULE_NO_INPUT             TR("No input", "No serial input")
-#define TR_MODULE_NO_TELEMETRY         TR3("No telemetry", "No MULTI_TELEMETRY", "No MULTI_TELEMETRY detected")
-#define TR_MODULE_WAITFORBIND          "Bind to load protocol"
-#define TR_MODULE_BINDING              TR("Bind...","Binding")
-#define TR_REBIND                      "Rebinding required"
-#define TR_BINDING_CH1_8_TELEM_ON      "Ch1-8 Telem ON"
-#define TR_BINDING_CH1_8_TELEM_OFF     "Ch1-8 Telem OFF"
-#define TR_BINDING_CH9_16_TELEM_ON     "Ch9-16 Telem ON"
-#define TR_BINDING_CH9_16_TELEM_OFF    "Ch9-16 Telem OFF"
-#define TR_PROTOCOL_INVALID            TR("Prot. invalid", "Protocol invalid")
-#define TR_MODULE_STATUS               TR(INDENT "Status", INDENT "Module Status")
-#define TR_MODULE_SYNC                 TR(INDENT "Sync", INDENT "Module Sync")
-#define TR_MULTI_SERVOFREQ             TR(INDENT "Servo rate", INDENT "Servo update rate")
-#define TR_SYNCMENU                    "[Sync]"
-#define TR_LIMIT                       INDENT "Limit"
-#define TR_MINRSSI                     "Min Rssi"
-#define TR_LATITUDE                    "Latitude"
-#define TR_LONGITUDE                   "Longitude"
-#define TR_GPSCOORD                    TR("GPS Coords", INDENT "Coordinate format")
-#define TR_VARIO                       TR("Vario", "Variometer")
-#define TR_PITCH_AT_ZERO               "Pitch zero"
-#define TR_PITCH_AT_MAX                "Pitch max"
-#define TR_REPEAT_AT_ZERO              "Repeat zero"
-#define TR_POWEROFF                    "\027Power OFF..."
-#define TR_SHUTDOWN                    "SHUTTING DOWN"
-#define TR_SAVEMODEL                   "Saving model settings"
-#define TR_BATT_CALIB                  TR("Batt. calib", "Battery calibration")
-#define TR_CURRENT_CALIB               "Current calib"
-#define TR_VOLTAGE                     TR(INDENT "Voltage", INDENT "Voltage source")
-#define TR_CURRENT                     TR(INDENT "Current", INDENT "Current source")
-#define TR_SELECT_MODEL                "Select model"
-#define TR_SELECT_MODE                 "Select mode"
-#define TR_CREATE_CATEGORY             "Create category"
-#define TR_RENAME_CATEGORY             "Rename category"
-#define TR_DELETE_CATEGORY             "Delete category"
-#define TR_CREATE_MODEL                "Create model"
-#define TR_DUPLICATE_MODEL             "Duplicate model"
-#define TR_COPY_MODEL                  "Copy model"
-#define TR_MOVE_MODEL                  "Move model"
-#define TR_BACKUP_MODEL                "Backup model"
-#define TR_DELETE_MODEL                "Delete model"
-#define TR_RESTORE_MODEL               "Restore model"
-#define TR_DELETE_ERROR                "Delete error"
-#define TR_CAT_NOT_EMPTY               "Category is not empty"
-#define TR_SDCARD_ERROR                TR("SD error", "SD card error")
-#define TR_NO_SDCARD                   "No SD card"
-#define TR_SDCARD_FULL                 "SD card full"
-#define TR_INCOMPATIBLE                "Incompatible"
-#define TR_WARNING                     "WARNING"
+  #define TR_MENUINPUTS                "BEMENETEK"
+  #define TR_MENULIMITS              "KIMENETEK"
+#define TR_MENUCURVES                "GÖRBÉK"
+#define TR_MENUCURVE                 "GÖRBE"
+#define TR_MENULOGICALSWITCH         "LOGIKAI KAPCSOLÓ"
+#define TR_MENULOGICALSWITCHES       "LOGIKAI KAPCSOLÓK"
+#define TR_MENUCUSTOMFUNC            "SPECIÁLIS FUNKCIÓK"
+#define TR_MENUCUSTOMSCRIPTS         "EGYEDI SZKRIPTEK"
+#define TR_MENUTELEMETRY             "TELEMETRIA"
+#define TR_MENUTEMPLATES             "SABLONOK"
+#define TR_MENUSTAT                  "STATISZTIKA"
+#define TR_MENUDEBUG                 "HIBAKERESÉS"
+#define TR_MONITOR_CHANNELS1         "CSATORNA MONITOR 1-8"
+#define TR_MONITOR_CHANNELS2         "CSATORNA MONITOR 9-16"
+#define TR_MONITOR_CHANNELS3         "CSATORNA MONITOR 17-24"
+#define TR_MONITOR_CHANNELS4         "CSATORNA MONITOR 25-32"
+#define TR_MONITOR_SWITCHES          "LOGIKAI KAPCSOLÓK MONITOR"
+#define TR_MONITOR_OUTPUT_DESC       "Kimenetek"
+#define TR_MONITOR_MIXER_DESC        "Keverők"
+  #define TR_RECEIVER_NUM            TR(INDENT "Vevőszám", INDENT "Vevő száma")
+  #define TR_RECEIVER                INDENT "Vevő"
+#define TR_MULTI_RFTUNE              TR(INDENT "Frekv. hangolás", INDENT "RF frekvencia finomhangolás")
+#define TR_MULTI_TELEMETRY           "Telemetria"
+#define TR_MULTI_VIDFREQ             TR(INDENT "Videó frekv.", INDENT "Videó frekvencia")
+#define TR_MULTI_RFPOWER             INDENT "RF teljesítmény"
+#define TR_MULTI_OPTION              TR(INDENT "Opció", INDENT "Opció értéke")
+#define TR_MULTI_AUTOBIND            TR(INDENT "Aut. kötés", INDENT "Kötés bekapcsoláskor")
+#define TR_MULTI_DSM_AUTODTECT       TR(INDENT "Auto felismerés", INDENT "Formátum automatikus felismerése")
+#define TR_MULTI_LOWPOWER            TR(INDENT "Alacsony telj.", INDENT "Alacsony teljesítményű mód")
+#define TR_MODULE_TELEMETRY          TR(INDENT "S.Port", INDENT "S.Port kapcsolat")
+#define TR_MODULE_TELEM_ON           TR("BE", "Engedélyezve")
+#define TR_DISABLE_INTERNAL          TR("Belső tilt.", "Belső RF letiltása")
+#define TR_MODULE_NO_SERIAL_MODE     TR("!soros mód", "Nincs soros módban")
+#define TR_MODULE_NO_INPUT           TR("Nincs bemenet", "Nincs soros bemenet")
+#define TR_MODULE_NO_TELEMETRY       TR3("Nincs telemetria", "Nincs MULTI_TELEMETRY", "Nem található MULTI_TELEMETRY")
+#define TR_MODULE_WAITFORBIND        "Kötés a protokoll betöltéséhez"
+#define TR_MODULE_BINDING            TR("Kötés...", "Összekapcsolás")
+#define TR_REBIND                    "Újrakötés szükséges"
+#define TR_BINDING_CH1_8_TELEM_ON    "1-8. csat. telemetria BE"
+##define TR_BINDING_CH1_8_TELEM_OFF     "1-8. csat. telemetria KI"
+#define TR_BINDING_CH9_16_TELEM_ON     "9-16. csat. telemetria BE"
+#define TR_BINDING_CH9_16_TELEM_OFF    "9-16. csat. telemetria KI"
+#define TR_PROTOCOL_INVALID            TR("Érvényt. prot.", "Érvénytelen protokoll")
+#define TR_MODULE_STATUS               TR(INDENT "Állapot", INDENT "Modul állapota")
+#define TR_MODULE_SYNC                 TR(INDENT "Szinkron", INDENT "Modul szinkronizálás")
+#define TR_MULTI_SERVOFREQ             TR(INDENT "Szervó seb.", INDENT "Szervó frissítési ütem")
+#define TR_SYNCMENU                    "[Szinkr]"
+#define TR_LIMIT                       INDENT "Határérték"
+#define TR_MINRSSI                     "Min. RSSI"
+#define TR_LATITUDE                    "Szélesség"
+#define TR_LONGITUDE                   "Hosszúság"
+#define TR_GPSCOORD                    TR("GPS koord.", INDENT "Koordináta formátum")
+#define TR_VARIO                       TR("Vario", "Variométer")
+#define TR_PITCH_AT_ZERO               "Nulla magasság"
+#define TR_PITCH_AT_MAX                "Max. magasság"
+#define TR_REPEAT_AT_ZERO              "Ismétlés nullánál"
+#define TR_POWEROFF                    "\027Kikapcsolás..."
+#define TR_SHUTDOWN                    "KIKAPCSOLÁS"
+#define TR_SAVEMODEL                   "Modell beállítások mentése"
+#define TR_BATT_CALIB                  TR("Akku kalibrálás", "Akkumulátor kalibrálás")
+#define TR_CURRENT_CALIB               "Áram kalibrálás"
+#define TR_VOLTAGE                     TR(INDENT "Feszültség", INDENT "Feszültség forrás")
+#define TR_CURRENT                     TR(INDENT "Áram", INDENT "Áram forrás")
+#define TR_SELECT_MODEL                "Modell kiválasztása"
+#define TR_SELECT_MODE                 "Mód kiválasztása"
+#define TR_CREATE_CATEGORY             "Kategória létrehozása"
+#define TR_RENAME_CATEGORY             "Kategória átnevezése"
+#define TR_DELETE_CATEGORY             "Kategória törlése"
+#define TR_CREATE_MODEL                "Modell létrehozása"
+#define TR_DUPLICATE_MODEL             "Modell duplikálása"
+#define TR_COPY_MODEL                  "Modell másolása"
+#define TR_MOVE_MODEL                  "Modell áthelyezése"
+#define TR_BACKUP_MODEL                "Modell biztonsági mentése"
+#define TR_DELETE_MODEL                "Modell törlése"
+#define TR_RESTORE_MODEL               "Modell visszaállítása"
+#define TR_DELETE_ERROR                "Törlési hiba"
+#define TR_CAT_NOT_EMPTY               "A kategória nem üres"
+#define TR_SDCARD_ERROR                TR("SD hiba", "SD kártya hiba")
+#define TR_NO_SDCARD                   "Nincs SD kártya"
+#define TR_SDCARD_FULL                 "Az SD kártya megtelt"
+#define TR_INCOMPATIBLE                "Nem kompatibilis"
+#define TR_WARNING                     "FIGYELMEZTETÉS"
 #define TR_EEPROMWARN                  "EEPROM"
-#define TR_STORAGE_WARNING             "STORAGE"
-#define TR_EEPROM_CONVERTING           "Converting EEPROM"
-#define TR_THROTTLEWARN                "THROTTLE"
-#define TR_ALARMSWARN                  "ALARMS"
-#define TR_SWITCHWARN                  TR("SWITCH", "CONTROL")
+#define TR_STORAGE_WARNING             "TÁRHELY"
+#define TR_EEPROM_CONVERTING           "EEPROM konvertálása"
+#define TR_THROTTLEWARN                "GÁZKAR"
+#define TR_ALARMSWARN                  "RIASZTÁSOK"
+#define TR_SWITCHWARN                  TR("KAPCSOLÓ", "VEZÉRLÉS")
 #define TR_FAILSAFEWARN                "FAILSAFE"
-#define TR_NIGHTLY_WARNING             TR("NIGHTLY", "NIGHTLY BUILD")
-#define TR_NIGHTLY_NOTSAFE             "Version not safe to fly"
-#define TR_WRONG_SDCARDVERSION         TR("Expected ver: ","Expected version: ")
-#define TR_WRONG_PCBREV                "Wrong PCB detected"
-#define TR_EMERGENCY_MODE              "EMERGENCY MODE"
-#define TR_PCBREV_ERROR                "PCB error"
-#define TR_NO_FAILSAFE                 "Failsafe not set"
-#define TR_KEYSTUCK                    "Key stuck"
-#define TR_INVERT_THR                  TR("Invert thr?", "Invert throttle?")
-#define TR_SPEAKER_VOLUME              "Volume" // TODO could be TR_VOLUME ?
+#define TR_NIGHTLY_WARNING             TR("NIGHTLY", "ÉJSZAKAI VERZIÓ")
+#define TR_NIGHTLY_NOTSAFE             "Nem biztonságos a repülés"
+#define TR_WRONG_SDCARDVERSION         TR("Várt verzió: ", "Várt verzió: ")
+#define TR_WRONG_PCBREV                "Hibás NYÁK észlelve"
+#define TR_EMERGENCY_MODE              "VÉSZÜZEMMÓD"
+#define TR_PCBREV_ERROR                "NYÁK hiba"
+#define TR_NO_FAILSAFE                 "A Failsafe nincs beállítva"
+#define TR_KEYSTUCK                    "Beragadt gomb"
+#define TR_INVERT_THR                  TR("Gázkar ford.?", "Gázkar fordítása?")
+#define TR_SPEAKER_VOLUME              "Hangerő" // TODO could be TR_VOLUME ?
 #define TR_LCD                         "LCD"
-#define TR_BRIGHTNESS                  "Brightness"
-#define TR_CPU_TEMP                    "CPU temp."
-#define TR_CPU_CURRENT                 "Current"
-#define TR_CPU_MAH                     "Consumpt."
-#define TR_COPROC                      "CoProc."
-#define TR_COPROC_TEMP                 "MB Temp."
-#define TR_CAPAWARNING                 INDENT "Capacity low"
-#define TR_TEMPWARNING                 INDENT "Overheat"
-#define TR_FUNC                        "Func"
+#define TR_BRIGHTNESS                  "Fényerő"
+#define TR_CPU_TEMP                    "CPU hőm."
+#define TR_CPU_CURRENT                 "Áram"
+#define TR_CPU_MAH                     "Fogyasztás"
+#define TR_COPROC                      "Társproc."
+#define TR_COPROC_TEMP                 "Alaplap hőm."
+#define TR_CAPAWARNING                 INDENT "Alacsony kapacitás"
+#define TR_TEMPWARNING                 INDENT "Túlmelegedés"
+#define TR_FUNC                        "Funkció"
 #define TR_V1                          "V1"
 #define TR_V2                          "V2"
-#define TR_DURATION                    "Duration"
-#define TR_DELAY                       "Delay"
-#define TR_SD_CARD                     "SD CARD"
-#define TR_SDHC_CARD                   "SD-HC CARD"
-#define TR_NO_SOUNDS_ON_SD             "No sounds" BREAKSPACE "on SD"
-#define TR_NO_MODELS_ON_SD             "No models" BREAKSPACE "on SD"
-#define TR_NO_BITMAPS_ON_SD            "No bitmaps" BREAKSPACE "on SD"
-#define TR_NO_SCRIPTS_ON_SD            "No scripts" BREAKSPACE "on SD"
-#define TR_SCRIPT_SYNTAX_ERROR         "Script syntax error"
-#define TR_SCRIPT_PANIC                "Script panic"
-#define TR_SCRIPT_KILLED               "Script killed"
-#define TR_SCRIPT_ERROR                "Unknown error"
-#define TR_PLAY_FILE                   "Play"
-#define TR_DELETE_FILE                 "Delete"
-#define TR_COPY_FILE                   "Copy"
-#define TR_RENAME_FILE                 "Rename"
-#define TR_ASSIGN_BITMAP               "Assign bitmap"
-#define TR_ASSIGN_SPLASH               "Splash screen"
-#define TR_EXECUTE_FILE                "Execute"
-#define TR_REMOVED                     " removed"
-#define TR_SD_INFO                     "Information"
-#define TR_SD_FORMAT                   "Format"
+#define TR_DURATION                    "Időtartam"
+#define TR_DELAY                       "Késleltetés"
+#define TR_SD_CARD                     "SD KÁRTYA"
+#define TR_SDHC_CARD                   "SD-HC KÁRTYA"
+#define TR_NO_SOUNDS_ON_SD             "Nincs hang" BREAKSPACE "az SD-n"
+#define TR_NO_MODELS_ON_SD             "Nincs modell" BREAKSPACE "az SD-n"
+#define TR_NO_BITMAPS_ON_SD            "Nincs kép" BREAKSPACE "az SD-n"
+#define TR_NO_SCRIPTS_ON_SD            "Nincs szkript" BREAKSPACE "az SD-n"
+#define TR_SCRIPT_SYNTAX_ERROR         "Szkript szintaxishiba"
+#define TR_SCRIPT_PANIC                "Szkript pánik"
+#define TR_SCRIPT_KILLED               "Szkript leállítva"
+#define TR_SCRIPT_ERROR                "Ismeretlen hiba"
+#define TR_PLAY_FILE                   "Lejátszás"
+#define TR_DELETE_FILE                 "Törlés"
+#define TR_COPY_FILE                   "Másolás"
+#define TR_RENAME_FILE                 "Átnevezés"
+#define TR_ASSIGN_BITMAP               "Kép hozzárendelése"
+#define TR_ASSIGN_SPLASH               "Indítóképernyő"
+#define TR_EXECUTE_FILE                "Futtatás"
+#define TR_REMOVED                     " eltávolítva"
+#define TR_SD_INFO                     "Információ"
+#define TR_SD_FORMAT                   "Formázás"
 #define TR_NA                          "N/A"
-#define TR_HARDWARE                    "HARDWARE"
-#define TR_FORMATTING                  "Formatting..."
-#define TR_TEMP_CALIB                  "Temp. Calib"
-#define TR_TIME                        "Time"
-#define TR_MAXBAUDRATE                 "Baudrate"
-#define TR_CRSF_ARMING_MODE            "Arm using"
+#define TR_HARDWARE                    "HARDVER"
+#define TR_FORMATTING                  "Formázás..."
+#define TR_TEMP_CALIB                  "Hőm. kalibrálás"
+#define TR_TIME                        "Idő"
+#define TR_MAXBAUDRATE                 "Baud-ráta"
+#define TR_CRSF_ARMING_MODE            "Élesítés ezzel"
 #define LEN_CRSF_ARMING_MODES          "\006"
 #define TR_CRSF_ARMING_MODES           TR_CH "5\0  " TR_SWITCH
 #define TR_BLUETOOTH                   "Bluetooth"
-#define TR_BLUETOOTH_DISC              "Discover"
-#define TR_BLUETOOTH_INIT              "Init"
-#define TR_BLUETOOTH_DIST_ADDR         INDENT "Dist addr"
-#define TR_BLUETOOTH_LOCAL_ADDR        INDENT "Local addr"
-#define TR_BLUETOOTH_PIN_CODE          TR(INDENT "PIN code", "PIN code")
-#define TR_BAUDRATE                    "BT Baudrate"
+#define TR_BLUETOOTH_DISC              "Keresés"
+#define TR_BLUETOOTH_INIT              "Inic."
+#define TR_BLUETOOTH_DIST_ADDR         INDENT "Távoli cím"
+#define TR_BLUETOOTH_LOCAL_ADDR        INDENT "Helyi cím"
+#define TR_BLUETOOTH_PIN_CODE          TR(INDENT "PIN kód", "PIN kód")
+#define TR_BAUDRATE                    "BT Baud-ráta"
 #define LEN_BLUETOOTH_MODES            "\011"
 #if defined(PCBX9E) && !defined(USEHORUSBT)
-#define TR_BLUETOOTH_MODES             "---\0     ""Enabled\0 "
+#define TR_BLUETOOTH_MODES             "---\0     ""Engedélyezve\0 "
 #else
-#define TR_BLUETOOTH_MODES             "---\0     ""Telemetry""Trainer\0"
+#define TR_BLUETOOTH_MODES             "---\0     ""Telemetria""Tanuló\0"
 #endif
 #define TR_SD_INFO_TITLE               "SD INFO"
-#define TR_SD_TYPE                     "Type:"
-#define TR_SD_SPEED                    "Speed:"
-#define TR_SD_SECTORS                  "Sectors:"
-#define TR_SD_SIZE                     "Size:"
-#define TR_TYPE                        INDENT "Type"
-#define TR_GLOBAL_VARS                 "Global variables"
+#define TR_SD_TYPE                     "Típus:"
+#define TR_SD_SPEED                    "Sebesség:"
+#define TR_SD_SECTORS                  "Szektorok:"
+#define TR_SD_SIZE                     "Méret:"
+#define TR_TYPE                        INDENT "Típus"
+#define TR_GLOBAL_VARS                 "Globális változók"
 #define TR_GVARS                       "GVARS"
-#define TR_GLOBAL_VAR                  "Global variable"
-#define TR_MENUGLOBALVARS              "GLOBAL VARIABLES"
-#define TR_OWN                         "Own"
-#define TR_DATE                        "Date"
-#define TR_MONTHS                      { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" }
-#define TR_ROTARY_ENCODER              "R.Encs"
-#define TR_CHANNELS_MONITOR            "CHANNELS MONITOR"
-#define TR_MIXERS_MONITOR              "MIXERS MONITOR"
-#define TR_PATH_TOO_LONG               "Path too long"
-#define TR_VIEW_TEXT                   "View text"
-#define TR_FLASH_BOOTLOADER            "Flash bootLoader"
-#define TR_FLASH_EXTERNAL_DEVICE       TR("Flash S.Port", "Flash S.Port device")
-#define TR_FLASH_INTERNAL_MODULE       TR("Flash int. module", "Flash internal module")
-#define TR_FLASH_EXTERNAL_MODULE       TR("Flash ext. module", "Flash external module")
-#define TR_FIRMWARE_UPDATE_ERROR       TR("FW update error", "Firmware update error")
-#define TR_WRITING                     TR3("\14Writing...", "\032Writing...", "Writing...")
-#define TR_CONFIRM_FORMAT              "Confirm Format?"
-#define TR_INTERNALRF                  "Internal RF"
-#define TR_EXTERNALRF                  "External RF"
-#define TR_FAILSAFE                    TR(INDENT "Failsafe", INDENT "Failsafe mode")
-#define TR_FAILSAFESET                 "FAILSAFE SETTINGS"
+#define TR_GLOBAL_VAR                  "Globális változó"
+#define TR_MENUGLOBALVARS              "GLOBÁLIS VÁLTOZÓK"
+#define TR_OWN                         "Saját"
+#define TR_DATE                        "Dátum"
+#define TR_MONTHS                      { "Jan", "Feb", "Már", "Ápr", "Máj", "Jún", "Júl", "Aug", "Sze", "Okt", "Nov", "Dec" }
+#define TR_ROTARY_ENCODER              "Rot. enk."
+#define TR_CHANNELS_MONITOR            "CSATORNA MONITOR"
+#define TR_MIXERS_MONITOR              "KEVERŐK MONITOR"
+#define TR_PATH_TOO_LONG               "Túl hosszú útvonal"
+#define TR_VIEW_TEXT                   "Szöveg megtekintése"
+#define TR_FLASH_BOOTLOADER            "Bootloader írása"
+#define TR_FLASH_EXTERNAL_DEVICE       TR("S.Port írás", "S.Port eszköz írása")
+#define TR_FLASH_INTERNAL_MODULE       TR("Belső modul írás", "Belső rádiómodul írása")
+#define TR_FLASH_EXTERNAL_MODULE       TR("Külső modul írás", "Külső rádiómodul írása")
+#define TR_FIRMWARE_UPDATE_ERROR       TR("FW frissítési hiba", "Firmware frissítési hiba")
+#define TR_WRITING                     TR3("\14Írás...", "\032Írás...", "Írás...")
+#define TR_CONFIRM_FORMAT              "Megerősíti a formázást?"
+#define TR_INTERNALRF                  "Belső RF"
+#define TR_EXTERNALRF                  "Külső RF"
+#define TR_FAILSAFE                    TR(INDENT "Failsafe", INDENT "Failsafe mód")
+#define TR_FAILSAFESET                 "FAILSAFE BEÁLLÍTÁSOK"
 #define TR_HOLD                        "HOLD"
-#define TR_NONE                        "NONE"
-#define TR_MENUSENSOR                  "SENSOR"
-#define TR_SENSOR                      "SENSOR"
-#define TR_COUNTRYCODE                 "Country code"
-#define TR_USBMODE                     "USB Mode"
-#define TR_VOICELANG                   "Voice language"
-#define TR_UNITSSYSTEM                 "Units"
-#define TR_UNITS_PPM                   "PPM Units"
-#define TR_EDIT                        "Edit"
-#define TR_INSERT_BEFORE               "Insert Before"
-#define TR_INSERT_AFTER                "Insert After"
-#define TR_COPY                        "Copy"
-#define TR_MOVE                        "Move"
-#define TR_PASTE                       "Paste"
-#define TR_DELETE                      "Delete"
-#define TR_INSERT                      "Insert"
-#define TR_RESET_FLIGHT                "Reset session"
-#define TR_RESET_TIMER1                "Reset timer1"
-#define TR_RESET_TIMER2                "Reset timer2"
-#define TR_RESET_TIMER3                "Reset timer3"
-#define TR_RESET_TELEMETRY             "Reset telemetry"
-#define TR_STATISTICS                  "Statistics"
-#define TR_ABOUT_US                    "About"
-#define TR_USB_JOYSTICK                "USB Joystick"
-#define TR_USB_MASS_STORAGE            "USB Storage"
-#define TR_USB_SERIAL                  "USB Serial"
-#define TR_SETUP_SCREENS               "Setup screens"
-#define TR_MONITOR_SCREENS             "Monitors"
-#define TR_AND_SWITCH                  "AND switch"
-#define TR_SF                          "SF"
-#define TR_GF                          "GF"
-#define TR_SPEAKER                     INDENT "Speaker"
-#define TR_BUZZER                      INDENT "Buzzer"
-#define TR_BYTES                       "bytes"
-#define TR_MODULE_BIND                 BUTTON(TR("Bnd", "Bind"))
-#define TR_MODULE_RANGE                BUTTON(TR("Rng", "Range"))
-#define TR_RESET_BTN                   BUTTON("Reset")
-#define TR_DEBUG                       "Debug"
-#define TR_KEYS_BTN                    BUTTON(TR("Keys", "Switches"))
-#define TR_ANALOGS_BTN                 BUTTON(TR("Anas", "Analogs"))
-#define TR_CALIB_BTN                   BUTTON("Calibration")
-#define TR_SET                         BUTTON("Set")
-#define TR_TRAINER                     "Trainer"
-#define TR_ANTENNAPROBLEM              CENTER "TX antenna problem!"
+#define TR_NONE                        "NINCS"
+#define TR_MENUSENSOR                  "ÉRZÉKELŐ"
+#define TR_SENSOR                      "ÉRZÉKELŐ"
+#define TR_COUNTRYCODE                 "Országkód"
+#define TR_USBMODE                   "USB mód"
+#define TR_VOICELANG                 "Hangnyelv"
+#define TR_UNITSSYSTEM               "Mértékegységek"
+#define TR_UNITS_PPM                 "PPM egységek"
+#define TR_EDIT                      "Szerkesztés"
+#define TR_INSERT_BEFORE             "Beszúrás elé"
+#define TR_INSERT_AFTER              "Beszúrás utána"
+#define TR_COPY                      "Másolás"
+#define TR_MOVE                      "Áthelyezés"
+#define TR_PASTE                     "Beillesztés"
+#define TR_DELETE                    "Törlés"
+#define TR_INSERT                    "Beszúrás"
+#define TR_RESET_FLIGHT              "Munkamenet törlése"
+#define TR_RESET_TIMER1              "1. időzítő alaphelyzetbe"
+#define TR_RESET_TIMER2              "2. időzítő alaphelyzetbe"
+#define TR_RESET_TIMER3              "3. időzítő alaphelyzetbe"
+#define TR_RESET_TELEMETRY           "Telemetria alaphelyzetbe"
+#define TR_STATISTICS                "Statisztika"
+#define TR_ABOUT_US                  "Névjegy"
+#define TR_USB_JOYSTICK              "USB joystick"
+#define TR_USB_MASS_STORAGE          "USB tárhely"
+#define TR_USB_SERIAL                "USB soros port"
+#define TR_SETUP_SCREENS             "Beállítási képernyők"
+#define TR_MONITOR_SCREENS           "Monitorok"
+#define TR_AND_SWITCH                "ÉS kapcsoló"
+#define TR_SF                        "SF"
+#define TR_GF                        "GF"
+#define TR_SPEAKER                   INDENT "Hangszóró"
+#define TR_BUZZER                    INDENT "Csipogó"
+#define TR_BYTES                     "bájt"
+#define TR_MODULE_BIND               BUTTON(TR("Köt", "Kötés"))
+#define TR_MODULE_RANGE              BUTTON(TR("Tar", "Tartomány"))
+#define TR_RESET_BTN                 BUTTON("Alaphelyzet")
+#define TR_DEBUG                     "Hibakeresés"
+#define TR_KEYS_BTN                  BUTTON(TR("Gomb", "Kapcsolók"))
+#define TR_ANALOGS_BTN               BUTTON(TR("Anal", "Analógok"))
+#define TR_CALIB_BTN                 BUTTON("Kalibrálás")
+#define TR_SET                       BUTTON("Beáll.")
+#define TR_TRAINER                   "Tanuló"
+#define TR_ANTENNAPROBLEM            CENTER "TX antenna hiba!"
 #if defined(COLORLCD)
-  #define TR_MODELIDUSED               "ID used in:"
+  #define TR_MODELIDUSED             "ID használatban:"
 #else
-  #define TR_MODELIDUSED               TR("ID used in:","Receiver ID used in:")
+  #define TR_MODELIDUSED             TR("ID használatban:", "Vevő ID használatban:")
 #endif
-#define TR_MODULE                      INDENT "Module"
-#define TR_TELEMETRY_TYPE              TR("Type", "Telemetry type")
-#define TR_TELEMETRY_SENSORS           "Sensors"
-#define TR_VALUE                       "Value"
-#define TR_TOPLCDTIMER                 "Top LCD Timer"
-#define TR_UNIT                        "Unit"
-#define TR_TELEMETRY_NEWSENSOR         "Add new"
-#define TR_CHANNELRANGE                TR(INDENT "Ch. Range", INDENT "Channel Range")
-#define TR_ANTENNASELECTION            TR(INDENT "Antenna", TR(INDENT "Antenna", INDENT "Antenna selection"))
-#define TR_ANTENNACONFIRM1             "Really switch?"
-#define TR_ANTENNACONFIRM2             TR("Check antenna", "Make sure antenna is installed!")
-#define TR_R9MFLEXWARN1                "Requires non"
-#define TR_R9MFLEXWARN2                "certified R9M firm."
-#define TR_LOWALARM                    "Low alarm"
-#define TR_CRITICALALARM               "Critical alarm"
-#define TR_RSSIALARM_WARN              "RSSI"
-#define TR_NO_RSSIALARM                TR("Alarms disabled", "Telemetry alarms disabled")
-#define TR_DISABLE_ALARM               TR("Disable alarms", "Disable telemetry alarms")
-#define TR_ENABLE_POPUP                "Enable popup"
-#define TR_DISABLE_POPUP               "Disable popup"
-#define TR_POPUP                       "Popup"
-#define TR_MIN                         "Min"
-#define TR_MAX                         "Max"
-#define TR_CURVE_PRESET                "Preset..."
-#define TR_PRESET                      "Preset"
-#define TR_MIRROR                      "Mirror"
-#define TR_CLEAR                       "Clear"
-#define TR_RESET                       "Reset"
-#define TR_RESET_SUBMENU               "Reset..."
-#define TR_COUNT                       "Count"
-#define TR_PT                          "pt"
-#define TR_PTS                         "pts"
-#define TR_SMOOTH                      "Smooth"
-#define TR_COPY_STICKS_TO_OFS          TR("Cpy stick->subtrim", "Copy sticks to subtrim")
-#define TR_COPY_MIN_MAX_TO_OUTPUTS     TR("Cpy min/max to all",  "Copy min/max/center to all outputs")
-#define TR_COPY_TRIMS_TO_OFS           TR("Cpy trim->subtrim", "Copy trims to subtrim")
-#define TR_INCDEC                      "Inc/Decrement"
-#define TR_GLOBALVAR                   "Global var"
-#define TR_MIXSOURCE                   "Mixer source"
-#define TR_CONSTANT                    "Constant"
-#define TR_PERSISTENT_MAH              TR(INDENT "Str mAh", INDENT "Persistent mAh")
-#define TR_PREFLIGHT                   "Preflight Checks"
-#define TR_CHECKLIST                   TR(INDENT "Checklist", INDENT "Display checklist")
-#define TR_FAS_OFFSET                  TR(INDENT "FAS Ofs", INDENT "FAS offset")
-#define TR_AUX_SERIAL_MODE                   "Serial port"
-#define TR_SCRIPT                      "Script"
-#define TR_INPUTS                      "Inputs"
-#define TR_OUTPUTS                     "Outputs"
-#define TR_EEBACKUP                    "EEPROM backup"
-#define TR_FACTORYRESET                "Factory reset"
-#define TR_CONFIRMRESET                TR("Erase ALL", "Erase ALL models and settings?")
-#define TR_TO_MANY_LUA_SCRIPTS         "Too many Lua scripts!"
+#define TR_MODULE                    INDENT "Modul"
+#define TR_TELEMETRY_TYPE            TR("Típus", "Telemetria típusa")
+#define TR_TELEMETRY_SENSORS         "Érzékelők"
+#define TR_VALUE                     "Érték"
+#define TR_TOPLCDTIMER               "Felső LCD időzítő"
+#define TR_UNIT                      "Egység"
+#define TR_TELEMETRY_NEWSENSOR       "Új hozzáadása"
+#define TR_CHANNELRANGE              TR(INDENT "Csat. tart.", INDENT "Csatornatartomány")
+#define TR_ANTENNASELECTION          TR(INDENT "Antenna", TR(INDENT "Antenna", INDENT "Antenna kiválasztása"))
+#define TR_ANTENNACONFIRM1           "Biztosan átkapcsol?"
+#define TR_ANTENNACONFIRM2           TR("Antenna ellenőrzése", "Győződjön meg arról, hogy az antenna fel van szerelve!")
+#define TR_R9MFLEXWARN1              "Nem minősített"
+#define TR_R9MFLEXWARN2              "R9M firmware szükséges."
+#define TR_LOWALARM                  "Alacsony riasztás"
+#define TR_CRITICALALARM             "Kritikus riasztás"
+#define TR_RSSIALARM_WARN            "RSSI"
+#define TR_NO_RSSIALARM              TR("Riasztások letiltva", "Telemetria riasztások letiltva")
+#define TR_DISABLE_ALARM             TR("Riasztások tiltása", "Telemetria riasztások tiltása")
+#define TR_ENABLE_POPUP              "Felugró engedélyezése"
+#define TR_DISABLE_POPUP             "Felugró tiltása"
+#define TR_POPUP                     "Felugró ablak"
+#define TR_MIN                       "Min"
+#define TR_MAX                       "Max"
+#define TR_CURVE_PRESET              "Előbeállítás..."
+#define TR_PRESET                    "Előbeállítás"
+#define TR_MIRROR                    "Tükrözés"
+#define TR_CLEAR                     "Törlés"
+#define TR_RESET                     "Alaphelyzet"
+#define TR_RESET_SUBMENU             "Alaphelyzet..."
+#define TR_COUNT                     "Számláló"
+#define TR_PT                        "pont"
+#define TR_PTS                       "pont"
+#define TR_SMOOTH                    "Simítás"
+#define TR_COPY_STICKS_TO_OFS        TR("Kar->subtrim másolás", "Karok másolása subtrimbe")
+#define TR_COPY_MIN_MAX_TO_OUTPUTS   TR("Min/max másolása mindre", "Min/max/közép másolása minden kimenetre")
+#define TR_COPY_TRIMS_TO_OFS         TR("Trim->subtrim másolás", "Trimmek másolása subtrimbe")
+#define TR_INCDEC                    "Növel/Csökkent"
+#define TR_GLOBALVAR                 "Globális változó"
+#define TR_MIXSOURCE                 "Keverő forrása"
+#define TR_CONSTANT                  "Állandó"
+#define TR_PERSISTENT_MAH            TR(INDENT "Tartós mAh", INDENT "Tartós mAh")
+#define TR_PREFLIGHT                 "Repülés előtti ellenőrzések"
+#define TR_CHECKLIST                 TR(INDENT "Ellenőrzőlista", INDENT "Ellenőrzőlista megjelenítése")
+#define TR_FAS_OFFSET                TR(INDENT "FAS eltolás", INDENT "FAS eltolás")
+#define TR_AUX_SERIAL_MODE           "Soros port"
+#define TR_SCRIPT                    "Szkript"
+#define TR_INPUTS                    "Bemenetek"
+#define TR_OUTPUTS                   "Kimenetek"
+#define TR_EEBACKUP                  "EEPROM biztonsági mentés"
+#define TR_FACTORYRESET              "Gyári beállítások visszaállítása"
+#define TR_CONFIRMRESET              TR("ÖSSZES törlése", "Törli az ÖSSZES modellt és beállítást?")
+#define TR_TO_MANY_LUA_SCRIPTS       "Túl sok Lua szkript!"
 
 
-// Horus and Taranis column headers
-#define TR_PHASES_HEADERS_NAME         "Name"
-#define TR_PHASES_HEADERS_SW           "Switch"
-#define TR_PHASES_HEADERS_RUD_TRIM     "Rudder Trim"
-#define TR_PHASES_HEADERS_ELE_TRIM     "Elevator Trim"
-#define TR_PHASES_HEADERS_THT_TRIM     "Throttle Trim"
-#define TR_PHASES_HEADERS_AIL_TRIM     "Aileron Trim"
-#define TR_PHASES_HEADERS_CH5_TRIM     "Trim 5"
-#define TR_PHASES_HEADERS_CH6_TRIM     "Trim 6"
-#define TR_PHASES_HEADERS_FAD_IN       "Fade In"
-#define TR_PHASES_HEADERS_FAD_OUT      "Fade Out"
+// Horus és Taranis oszlopfejlécek
+#define TR_PHASES_HEADERS_NAME         "Név"
+#define TR_PHASES_HEADERS_SW           "Kapcsoló"
+#define TR_PHASES_HEADERS_RUD_TRIM     "Oldalkormány trim"
+#define TR_PHASES_HEADERS_ELE_TRIM     "Magassági trim"
+#define TR_PHASES_HEADERS_THT_TRIM     "Gázkar trim"
+#define TR_PHASES_HEADERS_AIL_TRIM     "Csűrő trim"
+#define TR_PHASES_HEADERS_CH5_TRIM     "5. trim"
+#define TR_PHASES_HEADERS_CH6_TRIM     "6. trim"
+#define TR_PHASES_HEADERS_FAD_IN       "Feltűnés"
+#define TR_PHASES_HEADERS_FAD_OUT      "Eltűnés"
 
-#define TR_LIMITS_HEADERS_NAME         "Name"
+#define TR_LIMITS_HEADERS_NAME         "Név"
 #define TR_LIMITS_HEADERS_SUBTRIM      "Subtrim"
 #define TR_LIMITS_HEADERS_MIN          "Min"
 #define TR_LIMITS_HEADERS_MAX          "Max"
-#define TR_LIMITS_HEADERS_DIRECTION    "Direction"
-#define TR_LIMITS_HEADERS_CURVE        "Curve"
-#define TR_LIMITS_HEADERS_PPMCENTER    "PPM Center"
-#define TR_LIMITS_HEADERS_SUBTRIMMODE  "Subtrim mode"
+#define TR_LIMITS_HEADERS_DIRECTION    "Irány"
+#define TR_LIMITS_HEADERS_CURVE        "Görbe"
+#define TR_LIMITS_HEADERS_PPMCENTER    "PPM közép"
+#define TR_LIMITS_HEADERS_SUBTRIMMODE  "Subtrim mód"
 
-#define TR_LSW_HEADERS_FUNCTION        "Function"
+#define TR_LSW_HEADERS_FUNCTION        "Funkció"
 #define TR_LSW_HEADERS_V1              "V1"
 #define TR_LSW_HEADERS_V2              "V2"
-#define TR_LSW_HEADERS_ANDSW           "AND Switch"
-#define TR_LSW_HEADERS_DURATION        "Min Duration"
-#define TR_LSW_HEADERS_DELAY           "Delay"
+#define TR_LSW_HEADERS_ANDSW           "ÉS kapcsoló"
+#define TR_LSW_HEADERS_DURATION        "Min. időtartam"
+#define TR_LSW_HEADERS_DELAY           "Késleltetés"
 
-#define TR_GVAR_HEADERS_NAME           "Name"
-#define TR_GVAR_HEADERS_FM0            "Value on FM0"
-#define TR_GVAR_HEADERS_FM1            "Value on FM1"
-#define TR_GVAR_HEADERS_FM2            "Value on FM2"
-#define TR_GVAR_HEADERS_FM3            "Value on FM3"
-#define TR_GVAR_HEADERS_FM4            "Value on FM4"
-#define TR_GVAR_HEADERS_FM5            "Value on FM5"
-#define TR_GVAR_HEADERS_FM6            "Value on FM6"
-#define TR_GVAR_HEADERS_FM7            "Value on FM7"
-#define TR_GVAR_HEADERS_FM8            "Value on FM8"
+#define TR_GVAR_HEADERS_NAME           "Név"
+#define TR_GVAR_HEADERS_FM0            "Érték FM0-ban"
+#define TR_GVAR_HEADERS_FM1            "Érték FM1-ben"
+#define TR_GVAR_HEADERS_FM2            "Érték FM2-ben"
+#define TR_GVAR_HEADERS_FM3            "Érték FM3-ban"
+#define TR_GVAR_HEADERS_FM4            "Érték FM4-ben"
+#define TR_GVAR_HEADERS_FM5            "Érték FM5-ben"
+#define TR_GVAR_HEADERS_FM6            "Érték FM6-ban"
+#define TR_GVAR_HEADERS_FM7            "Érték FM7-ben"
+#define TR_GVAR_HEADERS_FM8            "Érték FM8-ban"
 
-// Horus footer descriptions
-#define TR_LSW_DESCRIPTIONS            { "Comparison type or function", "First variable", "Second variable or constant", "Second variable or constant", "Additional condition for line to be enabled", "Minimum ON duration of the logical switch", "Minimum TRUE duration for the switch to become ON" }
+// Horus lábléc leírások
+#define TR_LSW_DESCRIPTIONS            { "Összehasonlítás típusa vagy funkció", "Első változó", "Második változó vagy konstans", "Második változó vagy konstans", "További feltétel a sor engedélyezéséhez", "A logikai kapcsoló minimális BE időtartama", "Minimális IGAZ időtartam a kapcsoló BE kapcsolásához" }
 
-// About screen
-#define TR_ABOUTUS                     TR(" ABOUT ", "ABOUT")
+// Névjegy képernyő
+#define TR_ABOUTUS                     TR(" NÉVJEGY ", "NÉVJEGY")
 
 #define TR_CHR_SHORT                   's'
 #define TR_CHR_LONG                    'l'
 #define TR_CHR_TOGGLE                  't'
 #define TR_CHR_HOUR                    'h'
-#define TR_CHR_INPUT                   'I'   // Values between A-I will work
+#define TR_CHR_INPUT                   'I'   // Az A-I közötti értékek fognak működni
+#define TR_BEEP_VOLUME               "Csipogás hangereje"
+#define TR_WAV_VOLUME                "Wav hangerő"
+#define TR_BG_VOLUME                 TR("Háttér hang.", "Háttér hangerő")
 
-#define TR_BEEP_VOLUME                 "Beep volume"
-#define TR_WAV_VOLUME                  "Wav volume"
-#define TR_BG_VOLUME                   TR("Bg volume", "Background Volume")
+#define TR_TOP_BAR                   "Felső sáv"
+#define TR_ALTITUDE                  INDENT "Magasság"
+#define TR_SCALE                     "Skála"
+#define TR_VIEW_CHANNELS             "Csatornák megtekintése"
+#define TR_VIEW_NOTES                "Jegyzetek megtekintése"
+#define TR_MODEL_SELECT              "Modell választás"
+#define TR_MODS_FORBIDDEN            "Módosítás tilos!"
+#define TR_UNLOCKED                  "Feloldva"
+#define TR_ID                        "ID"
+#define TR_PRECISION                 "Pontosság"
+#define TR_RATIO                     "Arány"
+#define TR_FORMULA                   "Képlet"
+#define TR_CELLINDEX                 "Cella index"
+#define TR_LOGS                      "Naplók"
+#define TR_OPTIONS                   "Opciók"
 
-#define TR_TOP_BAR                     "Top bar"
-#define TR_ALTITUDE                    INDENT "Altitude"
-#define TR_SCALE                       "Scale"
-#define TR_VIEW_CHANNELS               "View Channels"
-#define TR_VIEW_NOTES                  "View Notes"
-#define TR_MODEL_SELECT                "Model Select"
-#define TR_MODS_FORBIDDEN              "Modifications forbidden!"
-#define TR_UNLOCKED                    "Unlocked"
-#define TR_ID                          "ID"
-#define TR_PRECISION                   "Precision"
-#define TR_RATIO                       "Ratio"
-#define TR_FORMULA                     "Formula"
-#define TR_CELLINDEX                   "Cell index"
-#define TR_LOGS                        "Logs"
-#define TR_OPTIONS                     "Options"
+#define TR_ALTSENSOR                 "Magasság érzékelő"
+#define TR_CELLSENSOR                "Cella érzékelő"
+#define TR_GPSSENSOR                 "GPS érzékelő"
+#define TR_CURRENTSENSOR             "Érzékelő"
+#define TR_AUTOOFFSET                "Auto eltolás"
+#define TR_ONLYPOSITIVE              "Pozitív"
+#define TR_FILTER                    "Szűrő"
+#define TR_TELEMETRYFULL             TR("Minden hely tele!", "Minden telemetria hely tele!")
+#define TR_SERVOS_OK                 "Szervók OK"
+#define TR_SERVOS_KO                 "Szervók KO"
+#define TR_INVERTED_SERIAL           INDENT "Invertált"
+#define TR_IGNORE_INSTANCE           TR(INDENT "Nincs pld.", INDENT "Példányok kihagyása")
+#define TR_DISCOVER_SENSORS          INDENT "Új keresése"
+#define TR_STOP_DISCOVER_SENSORS     INDENT "Keresés leállítása"
+#define TR_DELETE_ALL_SENSORS        INDENT "Összes törlése"
+#define TR_CONFIRMDELETE             "Biztosan törli mindet?"
+#define TR_SELECT_WIDGET             "Widget kiválasztása"
+#define TR_REMOVE_WIDGET             "Widget eltávolítása"
+#define TR_WIDGET_SETTINGS           "Widget beállítások"
+#define TR_REMOVE_SCREEN             "Képernyő eltávolítása"
+#define TR_SETUP_WIDGETS             "Widgetek beállítása"
+#define TR_USER_INTERFACE            "Felhasználói felület"
+#define TR_THEME                     "Téma"
+#define TR_SETUP                     "Beállítás"
+#define TR_MAINVIEWX                 "Fő nézet X"
+#define TR_LAYOUT                    "Elrendezés"
+#define TR_ADDMAINVIEW               "Fő nézet hozzáadása"
+#define TR_BACKGROUND_COLOR          "Háttérszín"
+#define TR_MAIN_COLOR                "Főszín"
+#define TR_TEXT_VIEWER               "Szövegnézegető"
 
-#define TR_ALTSENSOR                   "Alt sensor"
-#define TR_CELLSENSOR                  "Cell sensor"
-#define TR_GPSSENSOR                   "GPS sensor"
-#define TR_CURRENTSENSOR               "Sensor"
-#define TR_AUTOOFFSET                  "Auto Offset"
-#define TR_ONLYPOSITIVE                "Positive"
-#define TR_FILTER                      "Filter"
-#define TR_TELEMETRYFULL               TR("All slots full!", "All telemetry slots full!")
-#define TR_SERVOS_OK                   "Servos OK"
-#define TR_SERVOS_KO                   "Servos KO"
-#define TR_INVERTED_SERIAL             INDENT "Invert"
-#define TR_IGNORE_INSTANCE             TR(INDENT "No inst.", INDENT "Ignore instances")
-#define TR_DISCOVER_SENSORS            INDENT "Discover new"
-#define TR_STOP_DISCOVER_SENSORS       INDENT "Stop discovery"
-#define TR_DELETE_ALL_SENSORS          INDENT "Delete all"
-#define TR_CONFIRMDELETE               "Really delete all?"
-#define TR_SELECT_WIDGET               "Select widget"
-#define TR_REMOVE_WIDGET               "Remove widget"
-#define TR_WIDGET_SETTINGS             "Widget settings"
-#define TR_REMOVE_SCREEN               "Remove screen"
-#define TR_SETUP_WIDGETS               "Setup widgets"
-#define TR_USER_INTERFACE              "User interface"
-#define TR_THEME                       "Theme"
-#define TR_SETUP                       "Setup"
-#define TR_MAINVIEWX                   "Main view X"
-#define TR_LAYOUT                      "Layout"
-#define TR_ADDMAINVIEW                 "Add main view"
-#define TR_BACKGROUND_COLOR            "Background color"
-#define TR_MAIN_COLOR                  "Main color"
-#define TR_TEXT_VIEWER                 "Text Viever"
-
-#define TR_MENU_INPUTS                 "\314Inputs"
-#define TR_MENU_LUA                    "\322Lua scripts"
-#define TR_MENU_STICKS                 "\307Sticks"
-#define TR_MENU_POTS                   "\310Pots"
+#define TR_MENU_INPUTS                 "\314Bemenetek"
+#define TR_MENU_LUA                    "\322Lua szkriptek"
+#define TR_MENU_STICKS                 "\307Karok"
+#define TR_MENU_POTS                   "\310Potméterek"
 #define TR_MENU_MAX                    "\315MAX"
-#define TR_MENU_HELI                   "\316Cyclic"
-#define TR_MENU_TRIMS                  "\313Trims"
-#define TR_MENU_SWITCHES               "\312Switches"
-#define TR_MENU_LOGICAL_SWITCHES       "\312Logical switches"
-#define TR_MENU_TRAINER                "\317Trainer"
-#define TR_MENU_CHANNELS               "\320Channels"
+#define TR_MENU_HELI                   "\316Ciklikus"
+#define TR_MENU_TRIMS                  "\313Trimmek"
+#define TR_MENU_SWITCHES               "\312Kapcsolók"
+#define TR_MENU_LOGICAL_SWITCHES       "\312Logikai kapcsolók"
+#define TR_MENU_TRAINER                "\317Tanuló"
+#define TR_MENU_CHANNELS               "\320Csatornák"
 #define TR_MENU_GVARS                  "\311GVars"
-#define TR_MENU_TELEMETRY              "\321Telemetry"
-#define TR_MENU_DISPLAY                "DISPLAY"
-#define TR_MENU_OTHER                  "Other"
-#define TR_MENU_INVERT                 "Invert"
-#define TR_JITTER_FILTER               "ADC filter"
+#define TR_MENU_TELEMETRY              "\321Telemetria"
+#define TR_MENU_DISPLAY                "KIJELZŐ"
+#define TR_MENU_OTHER                  "Egyéb"
+#define TR_MENU_INVERT                 "Invertálás"
+#define TR_JITTER_FILTER               "ADC szűrő"
 
 #define ZSTR_RSSI                      "RSSI"
 #define ZSTR_RAS                       "SWR"
@@ -1175,18 +1174,18 @@
 #define ZSTR_A4                        "A4"
 #define ZSTR_VOLT                      "Volt"
 #define ZSTR_BATT                      "RxBt"
-#define ZSTR_ALT                       "Alt"
-#define ZSTR_TEMP             "Temp"
+#define ZSTR_ALT                       "Mag"
+#define ZSTR_TEMP                      "Hőm"
 #define ZSTR_TEMP1                     "Tmp1"
 #define ZSTR_TEMP2                     "Tmp2"
-#define ZSTR_PRES                      "Pres"
+#define ZSTR_PRES                      "Nyom"
 #define ZSTR_ODO1                      "Odo1"
 #define ZSTR_ODO2                      "Odo2"
 #define ZSTR_TXV                       "TX_V"
-#define ZSTR_DIST                      "Dist"
-#define ZSTR_ARM                       "Arm"
+#define ZSTR_DIST                      "Táv"
+#define ZSTR_ARM                       "Éles"
 #define ZSTR_RPM                       "RPM"
-#define ZSTR_FUEL                      "Fuel"
+#define ZSTR_FUEL                      "Üzem"
 #define ZSTR_VSPD                      "VSpd"
 #define ZSTR_ACCX                      "AccX"
 #define ZSTR_ACCY                      "AccY"
@@ -1194,75 +1193,75 @@
 #define ZSTR_GYROX                     "GYRX"
 #define ZSTR_GYROY                     "GYRY"
 #define ZSTR_GYROZ                     "GYRZ"
-#define ZSTR_CURR                      "Curr"
-#define ZSTR_CAPACITY                  "Capa"
+#define ZSTR_CURR                      "Áram"
+#define ZSTR_CAPACITY                  "Kapac"
 #define ZSTR_VFAS                      "VFAS"
 #define ZSTR_BATT_PERCENT              "Bat%"
 #define ZSTR_ASPD                      "ASpd"
-#define ZSTR_GSPD                      "GSpd"
-#define ZSTR_HDG                       "Hdg"
-#define ZSTR_SATELLITES                "Sats"
-#define ZSTR_CELLS                     "Cels"
-#define ZSTR_GPSALT                    "GAlt"
-#define ZSTR_GPSDATETIME               "Date"
-#define ZSTR_GPS                       "GPS"
-#define ZSTR_BATT1_VOLTAGE             "RB1V"
-#define ZSTR_BATT2_VOLTAGE             "RB2V"
-#define ZSTR_BATT1_CURRENT             "RB1A"
-#define ZSTR_BATT2_CURRENT             "RB2A"
-#define ZSTR_BATT1_CONSUMPTION         "RB1C"
-#define ZSTR_BATT2_CONSUMPTION         "RB2C"
-#define ZSTR_BATT1_TEMP                "RB1T"
-#define ZSTR_BATT2_TEMP                "RB2T"
-#define ZSTR_RB_STATE                  "RBS"
-#define ZSTR_CHANS_STATE               "RBCS"
-#define ZSTR_RX_RSSI1                  "1RSS"
-#define ZSTR_RX_RSSI2                  "2RSS"
-#define ZSTR_RX_QUALITY                "RQly"
-#define ZSTR_RX_SNR                    "RSNR"
-#define ZSTR_RX_NOISE                  "RNse"
-#define ZSTR_ANTENNA                   "ANT"
-#define ZSTR_RF_MODE                   "RFMD"
-#define ZSTR_TX_POWER                  "TPW2"
-#define ZSTR_TX_RSSI                   "TRSS"
-#define ZSTR_TX_QUALITY                "TQly"
-#define ZSTR_RX_RSSI_PERC              "RRSP"
-#define ZSTR_RX_RF_POWER               "RPWR"
-#define ZSTR_TX_RSSI_PERC              "TRSP"
-#define ZSTR_TX_RF_POWER               "TPWR"
-#define ZSTR_TX_FPS                    "TFPS"
-#define ZSTR_TX_SNR                    "TSNR"
-#define ZSTR_TX_NOISE                  "TNse"
-#define ZSTR_PITCH                     "Ptch"
-#define ZSTR_ROLL                      "Roll"
-#define ZSTR_YAW                       "Yaw"
-#define ZSTR_FLIGHT_MODE               "FM"
-#define ZSTR_THROTTLE                  "Thr"
-#define ZSTR_QOS_A                     "FdeA"
-#define ZSTR_QOS_B                     "FdeB"
-#define ZSTR_QOS_L                     "FdeL"
-#define ZSTR_QOS_R                     "FdeR"
-#define ZSTR_QOS_F                     "FLss"
-#define ZSTR_QOS_H                     "Hold"
-#define ZSTR_BIND                      "BIND"
-#define ZSTR_LAP_NUMBER                "Lap "
-#define ZSTR_GATE_NUMBER               "Gate"
-#define ZSTR_LAP_TIME                  "LapT"
-#define ZSTR_GATE_TIME                 "GteT"
-#define ZSTR_ESC_VOLTAGE               "EscV"
-#define ZSTR_ESC_CURRENT               "EscA"
-#define ZSTR_ESC_RPM                   "EscR"
-#define ZSTR_ESC_CONSUMPTION           "EscC"
-#define ZSTR_ESC_TEMP                  "EscT"
-#define ZSTR_SD1_CHANNEL               "Chan"
-#define ZSTR_GASSUIT_TEMP1             "GTp1"
-#define ZSTR_GASSUIT_TEMP2             "GTp2"
-#define ZSTR_GASSUIT_RPM               "GRPM"
-#define ZSTR_GASSUIT_FLOW              "GFlo"
-#define ZSTR_GASSUIT_CONS              "GFue"
-#define ZSTR_GASSUIT_RES_VOL           "GRVl"
-#define ZSTR_GASSUIT_RES_PERC          "GRPc"
-#define ZSTR_GASSUIT_MAX_FLOW          "GMFl"
-#define ZSTR_GASSUIT_AVG_FLOW          "GAFl"
-#define ZSTR_SBEC_VOLTAGE              "BecV"
-#define ZSTR_SBEC_CURRENT              "BecA"
+#define ZSTR_GSPD                    "GSeb"
+#define ZSTR_HDG                     "Irán"
+#define ZSTR_SATELLITES              "Műh"
+#define ZSTR_CELLS                   "Cella"
+#define ZSTR_GPSALT                  "GMag"
+#define ZSTR_GPSDATETIME             "Dátum"
+#define ZSTR_GPS                     "GPS"
+#define ZSTR_BATT1_VOLTAGE           "RB1V"
+#define ZSTR_BATT2_VOLTAGE           "RB2V"
+#define ZSTR_BATT1_CURRENT           "RB1A"
+#define ZSTR_BATT2_CURRENT           "RB2A"
+#define ZSTR_BATT1_CONSUMPTION       "RB1C"
+#define ZSTR_BATT2_CONSUMPTION       "RB2C"
+#define ZSTR_BATT1_TEMP              "RB1T"
+#define ZSTR_BATT2_TEMP              "RB2T"
+#define ZSTR_RB_STATE                "RBS"
+#define ZSTR_CHANS_STATE             "RBCS"
+#define ZSTR_RX_RSSI1                "1RSS"
+#define ZSTR_RX_RSSI2                "2RSS"
+#define ZSTR_RX_QUALITY              "RQly"
+#define ZSTR_RX_SNR                  "RSNR"
+#define ZSTR_RX_NOISE                "RNse"
+#define ZSTR_ANTENNA                 "ANT"
+#define ZSTR_RF_MODE                 "RFMD"
+#define ZSTR_TX_POWER                "TPW2"
+#define ZSTR_TX_RSSI                 "TRSS"
+#define ZSTR_TX_QUALITY              "TQly"
+#define ZSTR_RX_RSSI_PERC            "RRSP"
+#define ZSTR_RX_RF_POWER             "RPWR"
+#define ZSTR_TX_RSSI_PERC            "TRSP"
+#define ZSTR_TX_RF_POWER             "TPWR"
+#define ZSTR_TX_FPS                  "TFPS"
+#define ZSTR_TX_SNR                  "TSNR"
+#define ZSTR_TX_NOISE                "TNse"
+#define ZSTR_PITCH                   "Ból"
+#define ZSTR_ROLL                    "Dől"
+#define ZSTR_YAW                     "Yaw"
+#define ZSTR_FLIGHT_MODE             "FM"
+#define ZSTR_THROTTLE                "Gáz"
+#define ZSTR_QOS_A                   "FdeA"
+#define ZSTR_QOS_B                   "FdeB"
+#define ZSTR_QOS_L                   "FdeL"
+#define ZSTR_QOS_R                   "FdeR"
+#define ZSTR_QOS_F                   "FLss"
+#define ZSTR_QOS_H                   "Hold"
+#define ZSTR_BIND                    "KÖT"
+#define ZSTR_LAP_NUMBER              "Kör "
+#define ZSTR_GATE_NUMBER             "Kapu"
+#define ZSTR_LAP_TIME                "KörT"
+#define ZSTR_GATE_TIME               "KapT"
+#define ZSTR_ESC_VOLTAGE             "EscV"
+#define ZSTR_ESC_CURRENT             "EscA"
+#define ZSTR_ESC_RPM                 "EscR"
+#define ZSTR_ESC_CONSUMPTION         "EscC"
+#define ZSTR_ESC_TEMP                "EscT"
+#define ZSTR_SD1_CHANNEL             "Csat"
+#define ZSTR_GASSUIT_TEMP1           "GTp1"
+#define ZSTR_GASSUIT_TEMP2           "GTp2"
+#define ZSTR_GASSUIT_RPM             "GRPM"
+#define ZSTR_GASSUIT_FLOW            "GFlo"
+#define ZSTR_GASSUIT_CONS            "GFue"
+#define ZSTR_GASSUIT_RES_VOL         "GRVl"
+#define ZSTR_GASSUIT_RES_PERC        "GRPc"
+#define ZSTR_GASSUIT_MAX_FLOW        "GMFl"
+#define ZSTR_GASSUIT_AVG_FLOW        "GAFl"
+#define ZSTR_SBEC_VOLTAGE            "BecV"
+#define ZSTR_SBEC_CURRENT            "BecA"
